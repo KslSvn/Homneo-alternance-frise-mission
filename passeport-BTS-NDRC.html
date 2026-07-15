@@ -197,7 +197,10 @@
             <p class="hsub">La frise des missions · Cohérence poste / référentiel · Fiche entreprise &amp; tuteur</p>
           </div>
         </div>
-        <span class="certif-badge">BTS NDRC · RNCP 38368</span>
+        <div style="text-align:right">
+          <span class="certif-badge">BTS NDRC · RNCP 38368</span>
+          <div id="syncStatus" style="font-size:11px;margin-top:6px;opacity:.85;font-family:var(--font-display)"></div>
+        </div>
       </div>
       <div class="progresswrap">
         <div class="progressbar"><i id="progFill"></i></div>
@@ -372,7 +375,14 @@
 
   <div class="toast" id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+/* ===== Connexion Supabase (enregistrement en ligne) ===== */
+const SUPABASE_URL = "https://tbpucspbkmjmqzhloopd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_3bUxwBRuS0Mge1z97WA3Aw_KLftveUj";
+const sb = (window.supabase && window.supabase.createClient)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
 /* ===== RÉFÉRENTIEL BTS NDRC (source : Guide entreprise & tuteur HOMNEO + RNCP 38368) ===== */
 const REFERENTIEL = [
   { id:"bloc1", code:"Bloc 1", titre:"Relation client & négociation-vente", sub:"BC01 · épreuve E4 · U4",
@@ -512,10 +522,42 @@ function collect(){
 /* ===== Persistance locale ===== */
 function getStore(){ try{return JSON.parse(localStorage.getItem(STORE_KEY))||[]}catch(e){return []} }
 function setStore(a){ localStorage.setItem(STORE_KEY,JSON.stringify(a)); }
-function saveFiche(){
+function toRow(d){
+  return {
+    certification: d.certification && d.certification.code || null,
+    referent_homneo: d.referent_homneo || null,
+    alternant_nom: d.alternant.nom || null,
+    alternant_prenom: d.alternant.prenom || null,
+    alternant_classe: d.alternant.classe || null,
+    alternant_campus: d.alternant.campus || null,
+    alternant_date: d.alternant.date || null,
+    entreprise_nom: d.entreprise.nom || null,
+    tuteur_nom: d.tuteur.nom || null,
+    tuteur_prenom: d.tuteur.prenom || null,
+    tuteur_statut: d.tuteur.statut || null,
+    tuteur_formation_suivie: d.tuteur.formation_suivie || null,
+    tuteur_besoin_formation: d.tuteur.besoin_formation || null,
+    decision: d.synthese.decision || null,
+    nb_blocs_alertes: d.synthese.nb_blocs_alertes,
+    nb_comp_alertes: d.synthese.nb_comp_alertes,
+    commentaire_synthese: d.synthese.commentaire || null,
+    evaluation: d.evaluation,
+    payload: d
+  };
+}
+
+async function saveFiche(){
   if(!val("c_charge")){ toast("Sélectionnez le référent Homneo"); return; }
   if(!val("a_nom")||!val("e_nom")){ toast("Renseignez l'alternant et l'entreprise"); return; }
-  const arr=getStore(); arr.unshift(collect()); setStore(arr); toast("Fiche enregistrée ✓"); renderSaved();
+  const data=collect();
+  const arr=getStore(); arr.unshift(data); setStore(arr); renderSaved();
+  if(!sb){ toast("Fiche enregistrée ✓ (local)"); return; }
+  toast("Enregistrement en ligne…");
+  try{
+    const { error } = await sb.from("fiches").insert(toRow(data));
+    if(error){ console.warn("Supabase:",error); toast("Enregistrée en local — échec en ligne"); }
+    else { toast("Fiche enregistrée en ligne ✓"); }
+  }catch(e){ console.warn(e); toast("Enregistrée en local — hors ligne"); }
 }
 function renderSaved(){
   const arr=getStore(); const card=document.getElementById("savedCard");
@@ -556,6 +598,9 @@ function fillSelect(id,arr){ document.getElementById(id).insertAdjacentHTML("bef
 fillSelect("c_charge",CHARGES);
 fillSelect("a_campus",CAMPUS);
 document.getElementById("a_date").value=new Date().toISOString().slice(0,10);
+document.getElementById("syncStatus").innerHTML = sb
+  ? "☁ Enregistrement en ligne activé"
+  : "⚠ Mode local (hors ligne)";
 renderBlocs(); refresh(); renderSaved();
 </script>
 </body>
