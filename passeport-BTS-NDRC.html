@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#091222">
+<title>Passeport de compétences · BTS NDRC · Homneo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-900:#091222;--navy-800:#111827;--navy-700:#1E293B;--navy-600:#334155;
+    --navy-400:#64748B;--navy-300:#94A3B8;--navy-200:#CBD5E1;--navy-100:#E2E8F0;--navy-50:#F1F5F9;
+    --gold:#D9A74A;--gold-600:#C5A059;--gold-100:#FBF4E6;
+    --cyan:#14B2D4;--cyan-600:#0E90AE;--cyan-700:#117288;--cyan-50:#ECFAFD;
+    --ink:#1E293B;--paper:#F8FAFC;--mist:#F1F5F9;--grey:#706F6F;--white:#fff;
+    --ok:#047857;--ok-bg:#ECFDF5;--ok-br:#10B981;
+    --alert:#B91C1C;--alert-bg:#FEF2F2;--alert-br:#EF4444;
+    --warn:#B45309;--warn-bg:#FFFBEB;
+    --line:#E2E8F0;--line-strong:#CBD5E1;
+    --font-body:'Inter','Roboto',system-ui,-apple-system,sans-serif;
+    --font-display:'Montserrat','Inter',system-ui,sans-serif;
+    --radius:14px;--radius-sm:9px;
+    --shadow-sm:0 1px 3px rgba(15,30,54,.08),0 1px 2px rgba(15,30,54,.04);
+    --shadow-md:0 4px 12px rgba(15,30,54,.08),0 2px 4px rgba(15,30,54,.04);
+    --shadow-lg:0 12px 28px rgba(15,30,54,.12),0 4px 8px rgba(15,30,54,.05);
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--font-body);background:var(--paper);color:var(--ink);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+
+  /* ===== Header ===== */
+  header.topbar{background:linear-gradient(135deg,var(--navy-900),var(--navy-700));color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 14px rgba(9,18,34,.3);border-bottom:3px solid var(--gold)}
+  .topbar-inner{max-width:var(--maxw);margin:0 auto;padding:14px 18px 16px}
+  .topbar-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .logo-block{display:flex;align-items:center;gap:14px}
+  .logo-block img{height:38px;width:auto}
+  .logo-div{width:1px;height:34px;background:rgba(255,255,255,.2)}
+  .htitle{font-family:var(--font-display);font-weight:700;font-size:18px;margin:0;letter-spacing:-.01em}
+  .hsub{font-size:12px;opacity:.78;margin:2px 0 0}
+  .certif-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(217,167,74,.16);border:1px solid rgba(217,167,74,.5);color:var(--gold);font-weight:600;font-size:12px;padding:6px 12px;border-radius:999px;font-family:var(--font-display)}
+  .progresswrap{margin-top:14px}
+  .progressbar{height:7px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden}
+  .progressbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .3s}
+  .progresslabel{font-size:11.5px;opacity:.8;margin-top:6px;display:flex;justify-content:space-between}
+
+  main.app{max-width:var(--maxw);margin:0 auto;padding-bottom:94px}
+
+  /* ===== Accordéons (guide) ===== */
+  details.guide{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);margin:14px 14px 0;overflow:hidden}
+  details.guide>summary{list-style:none;cursor:pointer;padding:15px 16px;display:flex;align-items:center;gap:12px;font-family:var(--font-display);font-weight:700;color:var(--navy-800);font-size:15.5px;background:linear-gradient(180deg,#fff,#fbfcfd)}
+  details.guide>summary::-webkit-details-marker{display:none}
+  details.guide>summary .gi{width:30px;height:30px;border-radius:9px;background:var(--navy-800);color:#fff;display:grid;place-items:center;flex:none}
+  details.guide>summary .gtxt{flex:1}
+  details.guide>summary .gtxt small{display:block;font-family:var(--font-body);font-weight:500;font-size:11.5px;color:var(--grey);margin-top:1px}
+  details.guide>summary .chev{transition:.2s;color:var(--navy-300);font-size:15px}
+  details.guide[open]>summary .chev{transform:rotate(180deg)}
+  details.guide[open]>summary{border-bottom:1px solid var(--line)}
+  .guide-b{padding:16px}
+  .guide-intro{font-size:13.5px;color:var(--navy-600);margin:0 0 14px;line-height:1.5}
+  .guide-h{font-family:var(--font-display);font-weight:700;font-size:13px;color:var(--navy-800);margin:16px 0 9px;text-transform:uppercase;letter-spacing:.03em}
+  .guide-h:first-child{margin-top:0}
+  .steps{display:grid;gap:11px;grid-template-columns:1fr}
+  @media(min-width:680px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{border:1px solid var(--line);border-top:3px solid var(--cyan);border-radius:10px;padding:11px 13px}
+  .step.c1{border-top-color:var(--cyan)}.step.c2{border-top-color:#0E8C7E}.step.c3{border-top-color:var(--gold)}
+  .step b{display:block;font-family:var(--font-display);font-size:13px;color:var(--navy-800);margin-bottom:4px}
+  .step p{margin:0;font-size:12px;color:var(--navy-600);line-height:1.45}
+  .rythme{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .rythme .rr{display:flex;gap:12px;padding:9px 13px;border-bottom:1px solid var(--line);font-size:12.5px}
+  .rythme .rr:last-child{border-bottom:none}
+  .rythme .rr b{flex:0 0 40%;color:var(--navy-800);font-weight:600}
+  .rythme .rr span{color:var(--navy-600)}
+  .note{margin:14px 0 0;padding:11px 13px;background:var(--gold-100);border:1px solid #EAD198;border-radius:10px;font-size:12px;color:var(--warn);line-height:1.45}
+  .note b{color:var(--navy-800)}
+  /* Frise */
+  .phase{position:relative;border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:10px;padding:12px 14px;margin-bottom:11px}
+  .phase:last-child{margin-bottom:0}
+  .phase.p1{border-left-color:var(--cyan)}.phase.p2{border-left-color:var(--cyan)}.phase.p3{border-left-color:#0E8C7E}.phase.p4{border-left-color:var(--gold)}
+  .phase-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+  .phase-num{width:26px;height:26px;border-radius:50%;color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:13px;flex:none}
+  .p1 .phase-num,.p2 .phase-num{background:var(--cyan)}.p3 .phase-num{background:#0E8C7E}.p4 .phase-num{background:var(--gold);color:var(--navy-900)}
+  .phase-title{font-family:var(--font-display);font-weight:700;font-size:14px;color:var(--navy-800);flex:1}
+  .phase-when{background:var(--navy-800);color:#fff;font-size:11px;font-weight:600;padding:5px 11px;border-radius:999px;font-family:var(--font-display)}
+  .phase p{margin:0 0 6px;font-size:12.5px;color:var(--navy-600);line-height:1.45}
+  .phase .blocs-tag{font-size:12px;color:var(--cyan-700);font-weight:600}
+  .phase .jalon{font-size:12px;color:var(--gold-600);font-weight:600;margin-top:4px}
+
+  /* ===== Grids (responsive) ===== */
+  .grid{display:grid;gap:14px;padding:14px 14px 0}
+  .grid-head{grid-template-columns:1fr}
+  .grid-blocs{grid-template-columns:1fr}
+  @media(min-width:720px){.grid-head{grid-template-columns:1fr 1fr}.grid-blocs{grid-template-columns:1fr 1fr}}
+  @media(min-width:1040px){.grid-head{grid-template-columns:repeat(3,1fr)}}
+
+  /* ===== Cards ===== */
+  section.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;margin:0}
+  .standalone{margin:14px 14px 0}
+  .card-h{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px;background:linear-gradient(180deg,#fff,#fcfdfe)}
+  .card-h .idx{width:28px;height:28px;border-radius:9px;background:var(--navy-800);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;font-family:var(--font-display)}
+  .card-h .idx.gold{background:var(--gold);color:var(--navy-900)}
+  .card-h h2{font-size:15px;margin:0;font-weight:700;font-family:var(--font-display);color:var(--navy-800)}
+  .card-h .sub{font-size:11.5px;color:var(--grey);margin:1px 0 0}
+  .card-b{padding:15px 16px}
+
+  label.field{display:block;margin-bottom:13px}
+  label.field:last-child{margin-bottom:0}
+  .field>span{display:block;font-size:12px;font-weight:600;color:var(--navy-600);margin-bottom:5px}
+  input[type=text],input[type=date],select,textarea{width:100%;border:1.5px solid var(--line-strong);border-radius:var(--radius-sm);padding:11px 12px;font-size:15px;font-family:inherit;color:var(--ink);background:#fff}
+  select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23475569' d='M6 8 0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(20,178,212,.15)}
+  textarea{resize:vertical;min-height:66px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+
+  /* Yes/No pill */
+  .yn{display:inline-flex;border:1.5px solid var(--line-strong);border-radius:var(--radius-sm);overflow:hidden}
+  .yn button{border:none;background:#fff;padding:9px 18px;font-size:13.5px;font-weight:600;color:var(--navy-400);cursor:pointer;font-family:inherit}
+  .yn button.on-yes{background:var(--cyan);color:#fff}
+  .yn button.on-no{background:var(--navy-600);color:#fff}
+
+  /* Competency rows */
+  .comps-h{font-size:11px;font-weight:700;color:var(--grey);text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px;display:flex;justify-content:space-between;align-items:center}
+  .comps-h .legend{font-weight:600;text-transform:none;letter-spacing:0;font-size:10.5px}
+  .comps-h .legend b{color:var(--ok)}.comps-h .legend i{color:var(--alert);font-style:normal}
+  .comprow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .comprow:last-of-type{border-bottom:none}
+  .comprow .clabel{flex:1;font-size:13px;color:#33424f;line-height:1.3}
+  .ctoggle{display:inline-flex;gap:6px;flex:none}
+  .ctoggle button{width:44px;height:38px;border:1.5px solid var(--line-strong);border-radius:var(--radius-sm);background:#fff;font-size:16px;color:var(--navy-300);cursor:pointer;display:grid;place-items:center;font-weight:700}
+  .ctoggle button.on-ok{border-color:var(--ok-br);background:var(--ok-bg);color:var(--ok)}
+  .ctoggle button.on-alert{border-color:var(--alert-br);background:var(--alert-bg);color:var(--alert)}
+  .bloc-sep{height:1px;background:var(--line);margin:14px 0 12px}
+  .bloc-verdict-q{font-size:13.5px;font-weight:600;color:var(--navy-800);margin:0 0 8px}
+  .comp-alert-note{font-size:11.5px;color:var(--alert);margin:8px 0 0;display:none}
+  .comp-alert-note.show{display:block}
+
+  /* OK / Alerte bloc toggle */
+  .verdict{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:12px}
+  .verdict button{border:2px solid var(--line-strong);background:#fff;border-radius:12px;padding:13px 8px;font-size:14px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--navy-400);transition:.12s;font-family:inherit}
+  .verdict button .ico{font-size:19px}
+  .verdict button small{font-weight:500;font-size:10.5px;line-height:1.25;text-align:center}
+  .verdict button.sel-ok{border-color:var(--ok-br);background:var(--ok-bg);color:var(--ok)}
+  .verdict button.sel-alert{border-color:var(--alert-br);background:var(--alert-bg);color:var(--alert)}
+
+  /* Synthèse */
+  .synth-badges{display:flex;gap:11px;margin-bottom:14px}
+  .sb{flex:1;text-align:center;border-radius:12px;padding:13px 6px;border:1.5px solid var(--line)}
+  .sb b{display:block;font-size:26px;line-height:1;font-family:var(--font-display)}
+  .sb span{font-size:11px;color:var(--grey)}
+  .sb.ok b{color:var(--ok)}.sb.alert b{color:var(--alert)}.sb.pending b{color:var(--navy-400)}
+  .verdict-global{border-radius:12px;padding:14px;font-weight:700;text-align:center;font-size:15px;font-family:var(--font-display)}
+  .vg-ok{background:var(--ok-bg);color:var(--ok);border:1.5px solid var(--ok-br)}
+  .vg-alert{background:var(--alert-bg);color:var(--alert);border:1.5px solid var(--alert-br)}
+  .vg-pending{background:var(--navy-50);color:var(--navy-400);border:1.5px solid var(--line)}
+  @media(min-width:720px){.synth-inner{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.synth-left{grid-column:1}.synth-right{grid-column:2}}
+
+  .hint{font-size:11.5px;color:var(--grey);margin:2px 0 0}
+  .req::after{content:" *";color:var(--alert)}
+
+  /* Bottom bar */
+  .actionbar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;z-index:40;box-shadow:0 -2px 14px rgba(9,18,34,.08)}
+  .actionbar-inner{max-width:var(--maxw);margin:0 auto;display:flex;gap:9px}
+  .actionbar button{flex:1;border:none;border-radius:11px;padding:13px 8px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:var(--font-display)}
+  .btn-primary{background:var(--gold);color:var(--navy-900)}
+  .btn-primary:active{background:var(--gold-600)}
+  .btn-ghost{background:var(--navy-50);color:var(--navy-800)}
+  .btn-ghost:active{background:var(--navy-100)}
+  @media(min-width:720px){.actionbar-inner{justify-content:flex-end}.actionbar button{flex:0 0 auto;min-width:140px}}
+
+  /* Saved list */
+  .saved-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px;box-shadow:var(--shadow-sm);margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .saved-item .meta b{font-size:14px}
+  .saved-item .meta small{display:block;color:var(--grey);font-size:11.5px}
+  .tag{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;font-family:var(--font-display)}
+  .tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.alert{background:var(--alert-bg);color:var(--alert)}
+  .saved-item .del{background:none;border:none;color:var(--navy-300);font-size:18px;cursor:pointer;padding:4px}
+
+  .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--navy-900);color:#fff;padding:11px 20px;border-radius:999px;font-size:13px;font-weight:600;z-index:60;opacity:0;transition:.25s;pointer-events:none}
+  .toast.show{opacity:1;bottom:96px}
+
+  @media print{.actionbar,.progresswrap{display:none}main.app{padding-bottom:0;max-width:100%}.grid-blocs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="logo-block">
+          <img src="homneo-logo-onnavy.png" alt="Homneo Business School">
+          <div class="logo-div"></div>
+          <div>
+            <p class="htitle">Guide de l'alternance · Livret du tuteur</p>
+            <p class="hsub">La frise des missions · Cohérence poste / référentiel · Fiche entreprise &amp; tuteur</p>
+          </div>
+        </div>
+        <span class="certif-badge">BTS NDRC · RNCP 38368</span>
+      </div>
+      <div class="progresswrap">
+        <div class="progressbar"><i id="progFill"></i></div>
+        <div class="progresslabel"><span id="progTxt">0 % complété</span><span id="progAlert"></span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app">
+
+    <!-- ===== Dépliant 1 · Votre rôle de tuteur ===== -->
+    <details class="guide">
+      <summary><span class="gi">★</span><span class="gtxt">Votre rôle de tuteur<small>Missions, rythme &amp; preuves pour la certification</small></span><span class="chev">▾</span></summary>
+      <div class="guide-b">
+        <p class="guide-intro">Le BTS NDRC forme un commercial généraliste opérationnel sur les trois formes de la relation client : face à face, à distance / digitale et en réseaux. En entreprise, l'apprenti construit ses compétences sur des missions réelles — et c'est vous, tuteur, qui en êtes le premier formateur.</p>
+        <div class="steps">
+          <div class="step c1"><b>1 · Confier des missions</b><p>Proposer des activités commerciales réelles, conformes au référentiel et progressivement plus exigeantes : prospection, négociation-vente, relation à distance, animation de réseau, e-commerce.</p></div>
+          <div class="step c2"><b>2 · Accompagner</b><p>Expliquer, montrer, débriefer. Donner du feedback régulier et laisser l'apprenti gagner en autonomie. Faire le lien avec ce qu'il voit en centre (lundi-mardi).</p></div>
+          <div class="step c3"><b>3 · Évaluer &amp; valider</b><p>Renseigner la grille de validation à 3 moments clés, participer aux bilans tripartites et attester des activités pour les dossiers d'examen.</p></div>
+        </div>
+        <div class="guide-h">Le rythme &amp; les 3 partenaires</div>
+        <div class="rythme">
+          <div class="rr"><b>Lundi &amp; mardi</b><span>Centre de formation — 16 h/semaine</span></div>
+          <div class="rr"><b>Mercredi → vendredi</b><span>Entreprise — missions opérationnelles</span></div>
+          <div class="rr"><b>Durée</b><span>2 ans · ~675 h de formation/an · épreuves en mai-juin de la 2ᵉ année</span></div>
+          <div class="rr"><b>3 BTS blancs</b><span>Juin An 1, novembre An 2, mars An 2</span></div>
+        </div>
+        <div class="guide-h">Ce que l'entreprise produit pour la certification</div>
+        <div class="steps">
+          <div class="step c1"><b>Épreuve E4 · coef 5</b><p>2 fiches descriptives issues de missions réelles : une négociation-vente + accompagnement client, une organisation / animation d'évènement commercial. Activités attestées par l'entreprise.</p></div>
+          <div class="step c2"><b>Épreuve E5 · coef 4</b><p>Preuves de pratique digitale : traitement à distance, productions de contenus, contributions e-commerce. Exploitées en centre pour l'épreuve écrite + pratique.</p></div>
+          <div class="step c3"><b>Épreuve E6 · coef 3</b><p>3 fiches réseau (distributeurs, partenaires, vente directe) + une étude réflexive, dont au moins une expérience réelle vécue dans un réseau.</p></div>
+        </div>
+        <p class="note"><b>Bon à savoir.</b> Les attestations d'activité que vous signez et la grille de validation renseignée font partie des preuves Qualiopi (critère 11) et alimentent les entretiens tripartites. Conservez-les à chaque bilan.</p>
+      </div>
+    </details>
+
+    <!-- ===== Dépliant 2 · La frise des missions ===== -->
+    <details class="guide">
+      <summary><span class="gi">↗</span><span class="gtxt">La frise des missions en entreprise<small>4 phases de complexité croissante · jalons dossier d'examen</small></span><span class="chev">▾</span></summary>
+      <div class="guide-b">
+        <p class="guide-intro">Les missions montent en complexité au fil des 4 phases du parcours, en miroir de la progression en centre.</p>
+        <div class="phase p1">
+          <div class="phase-top"><span class="phase-num">1</span><span class="phase-title">Découvrir &amp; observer</span><span class="phase-when">Sept → Toussaint · An 1</span></div>
+          <p>Découvrir l'organisation, le portefeuille et les outils (CRM, PGI) · qualifier un fichier clients/prospects · participer à une campagne de prospection accompagnée.</p>
+          <div class="blocs-tag">Bloc 1 · Prospection</div>
+          <div class="jalon">Démarrage du carnet de missions · cadrage tripartite des objectifs</div>
+        </div>
+        <div class="phase p2">
+          <div class="phase-top"><span class="phase-num">2</span><span class="phase-title">Structurer &amp; produire</span><span class="phase-when">Nov An 1 → début juillet An 1</span></div>
+          <p>Conduire des entretiens de vente accompagnés · traiter des demandes à distance · contribuer aux réseaux sociaux &amp; e-commerce · préparer un évènement · fidéliser.</p>
+          <div class="blocs-tag">Bloc 1 · Négociation-vente &nbsp;·&nbsp; Bloc 2 · Distance &amp; digital</div>
+          <div class="jalon">Fiche E4 n°1 · premières preuves E5 · 1ʳᵉ fiche réseau E6</div>
+        </div>
+        <div class="phase p3">
+          <div class="phase-top"><span class="phase-num">3</span><span class="phase-title">Approfondir &amp; piloter</span><span class="phase-when">Fin août → janvier · An 2</span></div>
+          <p>Négociations à enjeux en autonomie (B to B / grands comptes) · coordonner des actions / observer le pilotage d'équipe · animer un réseau de partenaires · vente en réunion.</p>
+          <div class="blocs-tag">Bloc 1 · Négo complexe &nbsp;·&nbsp; Bloc 3 · Réseaux &nbsp;·&nbsp; Bloc 2 · Management</div>
+          <div class="jalon">Fiches E6 n°2 et n°3 · consolidation fiche E4 n°2</div>
+        </div>
+        <div class="phase p4">
+          <div class="phase-top"><span class="phase-num">4</span><span class="phase-title">Certifier</span><span class="phase-when">Février → juin · An 2</span></div>
+          <p>Piloter des animations commerciales en ligne · analyser la performance (data client, KPIs e-commerce) · capitaliser les preuves · finaliser les dossiers et l'étude réflexive.</p>
+          <div class="blocs-tag">Bloc 2 · e-commerce &nbsp;·&nbsp; Bloc 1 · Data &amp; valeur &nbsp;·&nbsp; Bloc 3 · Étude réflexive</div>
+          <div class="jalon">Dossiers E4 &amp; E6 complets · étude réflexive · épreuves mai-juin An 2</div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== Cartes d'en-tête (responsive) ===== -->
+    <div class="grid grid-head">
+
+      <!-- 0 · Chargé de relation -->
+      <section class="card">
+        <div class="card-h"><div class="idx gold">0</div><div><h2>Référent Homneo</h2><p class="sub">Auteur de la fiche</p></div></div>
+        <div class="card-b">
+          <label class="field" style="margin-bottom:0"><span class="req">Référent Homneo</span>
+            <select id="c_charge"><option value="">— Sélectionner —</option></select>
+          </label>
+        </div>
+      </section>
+
+      <!-- 1 · Alternant -->
+      <section class="card">
+        <div class="card-h"><div class="idx">1</div><div><h2>Alternant.e</h2><p class="sub">Candidat.e en apprentissage</p></div></div>
+        <div class="card-b">
+          <div class="row2">
+            <label class="field"><span class="req">Nom</span><input type="text" id="a_nom" placeholder="Ex. Dupont"></label>
+            <label class="field"><span class="req">Prénom</span><input type="text" id="a_prenom" placeholder="Ex. Léa"></label>
+          </div>
+          <div class="row2">
+            <label class="field"><span>Classe</span>
+              <select id="a_classe"><option value="">—</option><option value="NDRC1">NDRC1</option><option value="NDRC2">NDRC2</option></select>
+            </label>
+            <label class="field"><span>Campus</span>
+              <select id="a_campus"><option value="">—</option></select>
+            </label>
+          </div>
+          <label class="field" style="margin-bottom:0"><span>Date</span><input type="date" id="a_date"></label>
+        </div>
+      </section>
+
+      <!-- 2 · Entreprise & tuteur -->
+      <section class="card">
+        <div class="card-h"><div class="idx">2</div><div><h2>Entreprise &amp; tuteur</h2><p class="sub">Structure d'accueil</p></div></div>
+        <div class="card-b">
+          <label class="field"><span class="req">Entreprise</span><input type="text" id="e_nom" placeholder="Raison sociale"></label>
+          <div class="row2">
+            <label class="field"><span>Nom du tuteur</span><input type="text" id="t_nom" placeholder="Nom"></label>
+            <label class="field"><span>Prénom du tuteur</span><input type="text" id="t_prenom" placeholder="Prénom"></label>
+          </div>
+          <label class="field"><span>Statut / fonction du tuteur</span><input type="text" id="t_statut" placeholder="Ex. Responsable commercial"></label>
+          <label class="field"><span>Le tuteur a-t-il suivi une formation tuteur ?</span>
+            <div class="yn" data-yn="t_formation"><button type="button" data-v="oui">Oui</button><button type="button" data-v="non">Non</button></div>
+          </label>
+          <label class="field" style="margin-bottom:0"><span>Besoin d'une formation tuteur ?</span>
+            <div class="yn" data-yn="t_besoin"><button type="button" data-v="oui">Oui</button><button type="button" data-v="non">Non</button></div>
+            <p class="hint">« Oui » si le tuteur doit être accompagné avant le démarrage.</p>
+          </label>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ===== Blocs (responsive grid) ===== -->
+    <div class="grid grid-blocs" id="blocs"></div>
+
+    <!-- ===== Synthèse ===== -->
+    <section class="card standalone" id="synthCard">
+      <div class="card-h"><div class="idx gold">✓</div><div><h2>Synthèse cohérence BTS / missions</h2><p class="sub">Décision du chargé de recrutement</p></div></div>
+      <div class="card-b">
+        <div class="synth-inner">
+          <div class="synth-left">
+            <div class="synth-badges">
+              <div class="sb ok"><b id="cntOk">0</b><span>Blocs OK</span></div>
+              <div class="sb alert"><b id="cntAlert">0</b><span>Alertes</span></div>
+              <div class="sb pending"><b id="cntPend">4</b><span>À statuer</span></div>
+            </div>
+            <div id="verdictGlobal" class="verdict-global vg-pending">Évaluation en cours…</div>
+          </div>
+          <div class="synth-right">
+            <label class="field"><span>Décision de recrutement</span>
+              <select id="s_decision">
+                <option value="">— Sélectionner —</option>
+                <option value="valide">Poste cohérent — Validé</option>
+                <option value="valide_reserve">Validé sous réserve (voir alertes)</option>
+                <option value="refuse">Poste non cohérent — Refusé</option>
+              </select>
+            </label>
+            <label class="field" style="margin-bottom:0"><span>Commentaire de synthèse</span>
+              <textarea id="s_comment" placeholder="Cohérence globale, points de vigilance, missions à sécuriser…"></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Fiches enregistrées ===== -->
+    <section class="card standalone" id="savedCard" style="display:none">
+      <div class="card-h"><div class="idx" style="background:var(--navy-400)">≡</div><div><h2>Fiches enregistrées</h2><p class="sub" id="savedCount"></p></div></div>
+      <div class="card-b"><div id="savedList"></div></div>
+    </section>
+
+  </main>
+
+  <div class="actionbar"><div class="actionbar-inner">
+    <button class="btn-ghost" onclick="newFiche()">Nouvelle</button>
+    <button class="btn-ghost" onclick="exportJSON()">Exporter</button>
+    <button class="btn-ghost" onclick="window.print()">PDF</button>
+    <button class="btn-primary" onclick="saveFiche()">Enregistrer</button>
+  </div></div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+/* ===== RÉFÉRENTIEL BTS NDRC (source : Guide entreprise & tuteur HOMNEO + RNCP 38368) ===== */
+const REFERENTIEL = [
+  { id:"bloc1", code:"Bloc 1", titre:"Relation client & négociation-vente", sub:"BC01 · épreuve E4 · U4",
+    comps:["Analyser un portefeuille clients","Identifier des cibles de clientèle","Mettre en œuvre et évaluer une démarche de prospection","Développer des réseaux professionnels","Négocier et vendre une solution adaptée au client","Créer et maintenir une relation client durable","Organiser un évènement commercial","Animer un évènement commercial","Exploiter un évènement commercial","Remonter, valoriser et partager l'information commerciale","Collaborer à l'interne pour développer l'expertise commerciale"] },
+  { id:"bloc2", code:"Bloc 2", titre:"Relation client à distance & digitalisation", sub:"BC02 · épreuve E5 · U5",
+    comps:["Créer et entretenir la relation client à distance","Apprécier la performance commerciale à partir d'indicateurs","Encadrer et animer une équipe de téléacteurs","Produire, publier et assurer la visibilité des contenus digitaux","Impulser, entretenir et réguler une dynamique e-relationnelle","Dynamiser un site de e-commerce","Faciliter et sécuriser la relation commerciale","Diagnostiquer l'activité de e-commerce"] },
+  { id:"bloc3", code:"Bloc 3", titre:"Relation client & animation de réseaux", sub:"BC03 · épreuve E6 · U6",
+    comps:["Valoriser l'offre sur le lieu de vente","Développer la présence dans le réseau de distributeurs","Participer au développement d'un réseau de partenaires","Mobiliser un réseau de partenaires et évaluer les performances","Prospecter, organiser des rencontres et vendre en réunion","Recruter et former des vendeurs à domicile indépendants","Impulser une dynamique de réseau"] },
+  { id:"savoir", code:"Savoir-être", titre:"Savoir-être professionnels", sub:"Posture attendue en poste",
+    comps:["Sens du service et de l'expérience client","Écoute, curiosité et adaptabilité","Confiance en soi et pouvoir de conviction","Gestion des émotions et résistance au stress","Sens de l'organisation et autonomie","Communication interpersonnelle et esprit d'équipe"] }
+];
+
+const CERTIF   = { code:"BTS NDRC", libelle:"Négociation et Digitalisation de la Relation Client", rncp:"RNCP 38368", niveau:"Niveau 5 · Bac+2" };
+const CAMPUS   = ["Belfort","Mulhouse","Wittelsheim","Ingersheim","Famars"];
+const CLASSES  = ["NDRC1","NDRC2"];
+const CHARGES  = ["Alexandre","Stéphanie","Typhaine","Abishek","Jonathan","Laura","Clémence","Valérie","Emmanuelle","Myriana","Amandine"];
+
+const STORE_KEY = "passeport_fiches_" + CERTIF.code.replace(/\s/g,"_");
+const state = { verdicts:{}, comps:{}, yn:{}, comments:{} };
+REFERENTIEL.forEach(b=>{ state.comps[b.id]={}; });
+
+/* ===== Render blocs ===== */
+function renderBlocs(){
+  const wrap=document.getElementById("blocs"); wrap.innerHTML="";
+  REFERENTIEL.forEach((b,i)=>{
+    const rows=b.comps.map((c,ci)=>`
+      <div class="comprow"><div class="clabel">${c}</div>
+        <div class="ctoggle" data-comp="${b.id}" data-ci="${ci}">
+          <button type="button" data-v="ok" title="Travaillable sur le poste">✓</button>
+          <button type="button" data-v="alert" title="Impossible sur le poste">⚠</button>
+        </div></div>`).join("");
+    wrap.insertAdjacentHTML("beforeend",`
+    <section class="card">
+      <div class="card-h"><div class="idx">${i+3}</div><div><h2>${b.code} · ${b.titre}</h2><p class="sub">${b.sub} · ${b.comps.length} compétences</p></div></div>
+      <div class="card-b">
+        <div class="comps-h"><span>Cocher chaque compétence</span><span class="legend"><b>✓ OK</b> &nbsp; <i>⚠ impossible</i></span></div>
+        ${rows}
+        <p class="comp-alert-note" data-note="${b.id}"></p>
+        <div class="bloc-sep"></div>
+        <p class="bloc-verdict-q">Le poste permet-il de valider ce bloc ?</p>
+        <div class="verdict" data-verdict="${b.id}">
+          <button type="button" data-v="ok"><span class="ico">✓</span>OK<small>Bloc validable sur le poste</small></button>
+          <button type="button" data-v="alert"><span class="ico">⚠</span>Alerte<small>Bloc non couvert par le poste</small></button>
+        </div>
+        <label class="field" style="margin-bottom:0"><span>Commentaire tuteur / recruteur (${b.code})</span>
+          <textarea data-comment="${b.id}" placeholder="Précisions, missions concrètes, compétence(s) manquante(s)…"></textarea>
+        </label>
+      </div>
+    </section>`);
+  });
+  bindComps(); bindVerdicts(); bindComments();
+}
+
+function bindComps(){
+  document.querySelectorAll("[data-comp]").forEach(g=>{
+    const key=g.getAttribute("data-comp"), ci=g.getAttribute("data-ci");
+    g.querySelectorAll("button").forEach(btn=>{
+      btn.onclick=()=>{
+        const v=btn.getAttribute("data-v");
+        if(state.comps[key][ci]===v){ delete state.comps[key][ci]; btn.classList.remove("on-ok","on-alert"); }
+        else{ state.comps[key][ci]=v; g.querySelectorAll("button").forEach(b=>b.classList.remove("on-ok","on-alert")); btn.classList.add(v==="ok"?"on-ok":"on-alert"); }
+        refresh();
+      };
+    });
+  });
+}
+function bindVerdicts(){
+  document.querySelectorAll("[data-verdict]").forEach(g=>{
+    const key=g.getAttribute("data-verdict");
+    g.querySelectorAll("button").forEach(btn=>{
+      btn.onclick=()=>{
+        const v=btn.getAttribute("data-v"); state.verdicts[key]=v;
+        g.querySelectorAll("button").forEach(b=>b.classList.remove("sel-ok","sel-alert"));
+        btn.classList.add(v==="ok"?"sel-ok":"sel-alert"); refresh();
+      };
+    });
+  });
+}
+function bindComments(){ document.querySelectorAll("[data-comment]").forEach(t=>{ t.oninput=()=>{ state.comments[t.getAttribute("data-comment")]=t.value; }; }); }
+function blocAlertCount(id){ return Object.values(state.comps[id]).filter(v=>v==="alert").length; }
+
+/* Yes/No toggles */
+document.querySelectorAll("[data-yn]").forEach(g=>{
+  const key=g.getAttribute("data-yn");
+  g.querySelectorAll("button").forEach(btn=>{
+    btn.onclick=()=>{ const v=btn.getAttribute("data-v"); state.yn[key]=v;
+      g.querySelectorAll("button").forEach(b=>b.classList.remove("on-yes","on-no")); btn.classList.add(v==="oui"?"on-yes":"on-no"); };
+  });
+});
+
+/* ===== Synthèse / progress ===== */
+function refresh(){
+  const total=REFERENTIEL.length; let ok=0,alert=0;
+  REFERENTIEL.forEach(b=>{ if(state.verdicts[b.id]==="ok")ok++; else if(state.verdicts[b.id]==="alert")alert++; });
+  const done=ok+alert, pend=total-done;
+  document.getElementById("cntOk").textContent=ok;
+  document.getElementById("cntAlert").textContent=alert;
+  document.getElementById("cntPend").textContent=pend;
+
+  let compAlerts=0,totalComps=0;
+  REFERENTIEL.forEach(b=>{ totalComps+=b.comps.length; const n=blocAlertCount(b.id); compAlerts+=n;
+    const note=document.querySelector(`[data-note="${b.id}"]`);
+    if(note){ if(n>0){ note.textContent=`⚠ ${n} compétence(s) marquée(s) impossible(s) sur le poste`; note.classList.add("show"); } else note.classList.remove("show"); }
+  });
+
+  const vg=document.getElementById("verdictGlobal"); vg.className="verdict-global ";
+  const compTxt=compAlerts>0?` · ${compAlerts} compétence(s) en alerte`:"";
+  if(pend>0){ vg.classList.add("vg-pending"); vg.textContent=`Évaluation en cours — ${pend} bloc(s) à statuer${compTxt}`; }
+  else if(alert===0){ vg.classList.add("vg-ok"); vg.textContent=`✓ Poste cohérent avec le référentiel BTS NDRC${compTxt}`; }
+  else { vg.classList.add("vg-alert"); vg.textContent=`⚠ ${alert} bloc(s) en alerte — cohérence à sécuriser`; }
+
+  const pct=Math.round(done/total*100);
+  document.getElementById("progFill").style.width=pct+"%";
+  document.getElementById("progTxt").textContent=pct+" % complété";
+  document.getElementById("progAlert").textContent=compAlerts>0?`⚠ ${compAlerts}/${totalComps} compét.`:"";
+}
+
+/* ===== Modèle de données ===== */
+const val=id=>document.getElementById(id).value.trim();
+function collect(){
+  return {
+    id: crypto.randomUUID ? crypto.randomUUID() : "id_"+Date.now(),
+    created_at: new Date().toISOString(),
+    certification: CERTIF,
+    referent_homneo: val("c_charge"),
+    alternant:{ nom:val("a_nom"), prenom:val("a_prenom"), classe:val("a_classe"), campus:val("a_campus"), date:val("a_date") },
+    entreprise:{ nom:val("e_nom") },
+    tuteur:{ nom:val("t_nom"), prenom:val("t_prenom"), statut:val("t_statut"), formation_suivie:state.yn.t_formation||null, besoin_formation:state.yn.t_besoin||null },
+    evaluation: REFERENTIEL.map(b=>({ bloc_id:b.id, bloc:b.code+" · "+b.titre, verdict:state.verdicts[b.id]||null, commentaire:state.comments[b.id]||"",
+      competences:b.comps.map((c,ci)=>({ libelle:c, verdict:state.comps[b.id][ci]||null })), nb_comp_alertes:blocAlertCount(b.id) })),
+    synthese:{ decision:val("s_decision"), commentaire:val("s_comment"),
+      nb_blocs_alertes:REFERENTIEL.filter(b=>state.verdicts[b.id]==="alert").length,
+      nb_comp_alertes:REFERENTIEL.reduce((s,b)=>s+blocAlertCount(b.id),0) }
+  };
+}
+
+/* ===== Persistance locale ===== */
+function getStore(){ try{return JSON.parse(localStorage.getItem(STORE_KEY))||[]}catch(e){return []} }
+function setStore(a){ localStorage.setItem(STORE_KEY,JSON.stringify(a)); }
+function saveFiche(){
+  if(!val("c_charge")){ toast("Sélectionnez le référent Homneo"); return; }
+  if(!val("a_nom")||!val("e_nom")){ toast("Renseignez l'alternant et l'entreprise"); return; }
+  const arr=getStore(); arr.unshift(collect()); setStore(arr); toast("Fiche enregistrée ✓"); renderSaved();
+}
+function renderSaved(){
+  const arr=getStore(); const card=document.getElementById("savedCard");
+  if(!arr.length){ card.style.display="none"; return; }
+  card.style.display="block";
+  document.getElementById("savedCount").textContent=arr.length+" fiche(s) sur cet appareil";
+  document.getElementById("savedList").innerHTML=arr.map(f=>{
+    const bl=f.synthese.nb_blocs_alertes||0, cp=f.synthese.nb_comp_alertes||0;
+    const tag=(bl>0||cp>0)?`<span class="tag alert">${bl} bloc(s) · ${cp} compét.</span>`:`<span class="tag ok">Cohérent</span>`;
+    const who=[f.alternant.nom,f.alternant.prenom].filter(Boolean).join(" ")||"—";
+    return `<div class="saved-item"><div class="meta"><b>${esc(who)}</b>
+      <small>${esc(f.entreprise.nom||"—")} · ${esc(f.referent_homneo||f.charge_relation||"")} · ${f.alternant.date||f.created_at.slice(0,10)}</small></div>
+      <div style="display:flex;align-items:center;gap:6px">${tag}<button class="del" title="Supprimer" onclick="delFiche('${f.id}')">🗑</button></div></div>`;
+  }).join("");
+}
+function delFiche(id){ setStore(getStore().filter(f=>f.id!==id)); renderSaved(); toast("Fiche supprimée"); }
+function exportJSON(){
+  const arr=getStore(); const payload=arr.length?arr:[collect()];
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="passeport_"+CERTIF.code.replace(/\s/g,"_")+"_"+new Date().toISOString().slice(0,10)+".json"; a.click(); toast("Export JSON généré");
+}
+function newFiche(){
+  if(!confirm("Vider le formulaire pour une nouvelle fiche ?"))return;
+  ["c_charge","a_nom","a_prenom","a_classe","a_campus","a_date","e_nom","t_nom","t_prenom","t_statut","s_decision","s_comment"].forEach(id=>document.getElementById(id).value="");
+  state.verdicts={}; state.yn={}; state.comments={}; state.comps={}; REFERENTIEL.forEach(b=>{ state.comps[b.id]={}; });
+  document.querySelectorAll("[data-verdict] button,[data-yn] button").forEach(b=>b.classList.remove("sel-ok","sel-alert","on-yes","on-no"));
+  document.querySelectorAll("[data-comp] button").forEach(b=>b.classList.remove("on-ok","on-alert"));
+  document.querySelectorAll("[data-comment]").forEach(t=>t.value="");
+  document.getElementById("a_date").value=new Date().toISOString().slice(0,10);
+  refresh(); window.scrollTo({top:0,behavior:"smooth"});
+}
+function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1900); }
+function esc(s){ return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+/* ===== Init ===== */
+function fillSelect(id,arr){ document.getElementById(id).insertAdjacentHTML("beforeend",arr.map(v=>`<option value="${v}">${v}</option>`).join("")); }
+fillSelect("c_charge",CHARGES);
+fillSelect("a_campus",CAMPUS);
+document.getElementById("a_date").value=new Date().toISOString().slice(0,10);
+renderBlocs(); refresh(); renderSaved();
+</script>
+</body>
+</html>

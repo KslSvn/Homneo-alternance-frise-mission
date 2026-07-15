@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#091222">
+<title>Passeport de compétences · Certifications · Homneo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-900:#091222;--navy-800:#111827;--navy-700:#1E293B;--navy-600:#334155;
+    --navy-400:#64748B;--navy-300:#94A3B8;--navy-200:#CBD5E1;--navy-100:#E2E8F0;--navy-50:#F1F5F9;
+    --gold:#D9A74A;--gold-600:#C5A059;--gold-100:#FBF4E6;
+    --cyan:#14B2D4;--cyan-600:#0E90AE;--cyan-700:#117288;--cyan-50:#ECFAFD;
+    --ink:#1E293B;--paper:#F8FAFC;--mist:#F1F5F9;--grey:#706F6F;--white:#fff;
+    --ok:#047857;--ok-bg:#ECFDF5;--ok-br:#10B981;
+    --line:#E2E8F0;--line-strong:#CBD5E1;
+    --font-body:'Inter','Roboto',system-ui,-apple-system,sans-serif;
+    --font-display:'Montserrat','Inter',system-ui,sans-serif;
+    --radius:16px;--radius-sm:10px;
+    --shadow-sm:0 1px 3px rgba(15,30,54,.08),0 1px 2px rgba(15,30,54,.04);
+    --shadow-md:0 4px 12px rgba(15,30,54,.08),0 2px 4px rgba(15,30,54,.04);
+    --shadow-lg:0 12px 28px rgba(15,30,54,.12),0 4px 8px rgba(15,30,54,.05);
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--font-body);background:var(--paper);color:var(--ink);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+  img{display:block;max-width:100%}
+  a{text-decoration:none;color:inherit}
+
+  header.topbar{background:linear-gradient(135deg,var(--navy-900),var(--navy-700));color:#fff;border-bottom:3px solid var(--gold)}
+  .topbar-inner{max-width:var(--maxw);margin:0 auto;padding:20px 20px 26px}
+  .logo-block{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .logo-block img{height:40px;width:auto}
+  .logo-div{width:1px;height:34px;background:rgba(255,255,255,.2)}
+  .eyebrow{font-family:var(--font-display);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  h1{font-family:var(--font-display);font-weight:800;font-size:26px;margin:6px 0 8px;letter-spacing:-.01em}
+  .lead{font-size:14.5px;opacity:.85;max-width:640px;margin:0;line-height:1.55}
+
+  main{max-width:var(--maxw);margin:0 auto;padding:22px 16px 40px;width:100%;flex:1}
+  .section-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:6px 4px 14px;flex-wrap:wrap}
+  .section-h h2{font-family:var(--font-display);font-size:16px;color:var(--navy-800);margin:0;font-weight:700}
+  .section-h .count{font-size:12.5px;color:var(--grey)}
+
+  .grid{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+  .cert{position:relative;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px;transition:.16s;min-height:190px}
+  .cert.available{cursor:pointer}
+  .cert.available:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px);border-color:var(--cyan)}
+  .cert.soon{opacity:.72}
+  .cert-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .cert-code{font-family:var(--font-display);font-weight:800;font-size:19px;color:var(--navy-900);letter-spacing:-.01em}
+  .cert-code small{display:block;font-family:var(--font-body);font-weight:600;font-size:11px;color:var(--cyan-700);letter-spacing:.02em;margin-top:2px}
+  .pill{font-family:var(--font-display);font-size:10.5px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap;flex:none}
+  .pill.ok{background:var(--ok-bg);color:var(--ok)}
+  .pill.soon{background:var(--navy-50);color:var(--navy-400);border:1px solid var(--line)}
+  .cert-name{font-size:14px;color:var(--navy-700);line-height:1.4;font-weight:500;flex:1}
+  .cert-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
+  .cert-meta{font-size:11.5px;color:var(--grey)}
+  .cta{font-family:var(--font-display);font-weight:700;font-size:13px;color:var(--cyan-700);display:inline-flex;align-items:center;gap:6px}
+  .cert.available:hover .cta{color:var(--navy-900)}
+  .cta.disabled{color:var(--navy-300)}
+  .accent{position:absolute;top:0;left:22px;right:22px;height:3px;border-radius:0 0 3px 3px;background:var(--gold)}
+  .cert.soon .accent{background:var(--navy-200)}
+
+  footer{background:var(--navy-900);color:#fff}
+  .footer-inner{max-width:var(--maxw);margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;opacity:.85}
+  .footer-inner img{height:26px}
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo-block">
+        <img src="homneo-logo-onnavy.png" alt="Homneo Business School">
+        <div class="logo-div"></div>
+        <span class="eyebrow">Passeport de compétences</span>
+      </div>
+      <h1>Vérification des missions &amp; adéquation diplôme</h1>
+      <p class="lead">Sélectionnez une certification pour ouvrir sa fiche de cohérence poste / référentiel — renseignée par le référent Homneo au moment du recrutement de l'alternant.e.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-h">
+      <h2>Certifications · BTS</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <img src="homneo-logo-onnavy.png" alt="Homneo">
+      <span>Homneo Business School · Belfort · Mulhouse · Wittelsheim · Ingersheim · Famars</span>
+    </div>
+  </footer>
+
+<script>
+const CERTIFS = [
+  { code:"BTS NDRC", nom:"Négociation et Digitalisation de la Relation Client", rncp:"RNCP 38368", url:"passeport-BTS-NDRC.html", status:"available" },
+  { code:"BTS GPME", nom:"Gestion de la PME", rncp:"", url:null, status:"soon" },
+  { code:"BTS MCO", nom:"Management Commercial Opérationnel", rncp:"", url:null, status:"soon" },
+  { code:"BTS PI", nom:"Professions Immobilières", rncp:"", url:null, status:"soon" },
+  { code:"BTS Tourisme", nom:"Tourisme", rncp:"", url:null, status:"soon" },
+  { code:"BTS CG", nom:"Comptabilité et Gestion", rncp:"", url:null, status:"soon" }
+];
+
+function render(){
+  const g=document.getElementById("grid");
+  g.innerHTML=CERTIFS.map(c=>{
+    const avail=c.status==="available";
+    const pill=avail?`<span class="pill ok">● Disponible</span>`:`<span class="pill soon">Bientôt</span>`;
+    const meta=c.rncp?`<span class="cert-meta">${c.rncp}</span>`:`<span class="cert-meta">Niveau 5 · Bac+2</span>`;
+    const cta=avail?`<span class="cta">Ouvrir la fiche →</span>`:`<span class="cta disabled">En construction</span>`;
+    const inner=`
+      <div class="accent"></div>
+      <div class="cert-top">
+        <div class="cert-code">${c.code}<small>${c.rncp||"BTS · Niveau 5"}</small></div>
+        ${pill}
+      </div>
+      <div class="cert-name">${c.nom}</div>
+      <div class="cert-foot">${meta}${cta}</div>`;
+    return avail
+      ? `<a class="cert available" href="${c.url}">${inner}</a>`
+      : `<div class="cert soon">${inner}</div>`;
+  }).join("");
+  const nb=CERTIFS.filter(c=>c.status==="available").length;
+  document.getElementById("count").textContent=`${nb} disponible · ${CERTIFS.length-nb} à venir`;
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# ─── Système / éditeur ───
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+*.swo
+*.log
+
+# ─── Anciens projets (exclus de ce dépôt) ───
+passeport.html
+passeport-mrh.html
+00_MSDMC/
+01_MRH/
+GUIDE_DEMARRAGE.md
+setup-github.ps1
+_synctest.txt
