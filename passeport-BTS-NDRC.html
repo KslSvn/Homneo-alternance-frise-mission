@@ -360,6 +360,7 @@
                 <label class="field"><span>Prénom du tuteur</span><input type="text" id="t_prenom" placeholder="Prénom"></label>
               </div>
               <label class="field"><span>Statut / fonction du tuteur</span><input type="text" id="t_statut" placeholder="Ex. Responsable commercial"></label>
+              <label class="field"><span class="req">Email du tuteur</span><input type="email" id="t_email" placeholder="prenom.nom@entreprise.fr" autocomplete="off"></label>
               <label class="field"><span>Le tuteur a-t-il suivi une formation tuteur ?</span>
                 <div class="yn" data-yn="t_formation"><button type="button" data-v="oui">Oui</button><button type="button" data-v="non">Non</button></div>
               </label>
@@ -401,9 +402,8 @@
 
     <div class="actionbar" id="actionbar"><div class="actionbar-inner">
       <button class="btn-ghost" onclick="showDashboard()">← Mes suivis</button>
-      <button class="btn-ghost" onclick="exportJSON()">Exporter</button>
       <button class="btn-ghost" onclick="exportPDF()">PDF</button>
-      <button class="btn-primary" onclick="saveFiche()">Enregistrer</button>
+      <button class="btn-primary" onclick="saveFiche()">Enregistrer &amp; envoyer</button>
     </div></div>
   </div>
 
@@ -627,7 +627,7 @@ function collect(){
     referent: CURRENT_USER ? { prenom:CURRENT_USER.prenom, email:CURRENT_USER.email } : null,
     alternant:{ nom:val("a_nom"), prenom:val("a_prenom"), classe:val("a_classe"), campus:val("a_campus"), date:val("a_date") },
     entreprise:{ nom:val("e_nom") },
-    tuteur:{ nom:val("t_nom"), prenom:val("t_prenom"), statut:val("t_statut"), formation_suivie:state.yn.t_formation||null, besoin_formation:state.yn.t_besoin||null },
+    tuteur:{ nom:val("t_nom"), prenom:val("t_prenom"), statut:val("t_statut"), email:val("t_email"), formation_suivie:state.yn.t_formation||null, besoin_formation:state.yn.t_besoin||null },
     evaluation: REFERENTIEL.map(b=>({ bloc_id:b.id, bloc:b.code+" · "+b.titre, verdict:state.verdicts[b.id]||null, commentaire:state.comments[b.id]||"",
       competences:b.comps.map((c,ci)=>({ libelle:c, verdict:state.comps[b.id][ci]||null })), nb_comp_alertes:blocAlertCount(b.id) })),
     synthese:{ decision:val("s_decision"), commentaire:val("s_comment"),
@@ -643,7 +643,7 @@ function toRow(d){
     alternant_nom: d.alternant.nom||null, alternant_prenom: d.alternant.prenom||null,
     alternant_classe: d.alternant.classe||null, alternant_campus: d.alternant.campus||null, alternant_date: d.alternant.date||null,
     entreprise_nom: d.entreprise.nom||null,
-    tuteur_nom: d.tuteur.nom||null, tuteur_prenom: d.tuteur.prenom||null, tuteur_statut: d.tuteur.statut||null,
+    tuteur_nom: d.tuteur.nom||null, tuteur_prenom: d.tuteur.prenom||null, tuteur_statut: d.tuteur.statut||null, tuteur_email: d.tuteur.email||null,
     tuteur_formation_suivie: d.tuteur.formation_suivie||null, tuteur_besoin_formation: d.tuteur.besoin_formation||null,
     decision: d.synthese.decision||null, nb_blocs_alertes: d.synthese.nb_blocs_alertes, nb_comp_alertes: d.synthese.nb_comp_alertes,
     commentaire_synthese: d.synthese.commentaire||null, evaluation: d.evaluation, payload: d
@@ -655,7 +655,7 @@ function populateForm(d){
   resetFormFields();
   const a=d.alternant||{}, e=d.entreprise||{}, t=d.tuteur||{}, s=d.synthese||{};
   setv("a_nom",a.nom); setv("a_prenom",a.prenom); setv("a_classe",a.classe); setv("a_campus",a.campus); setv("a_date",a.date);
-  setv("e_nom",e.nom); setv("t_nom",t.nom); setv("t_prenom",t.prenom); setv("t_statut",t.statut);
+  setv("e_nom",e.nom); setv("t_nom",t.nom); setv("t_prenom",t.prenom); setv("t_statut",t.statut); setv("t_email",t.email);
   setYN("t_formation",t.formation_suivie); setYN("t_besoin",t.besoin_formation);
   setv("s_decision",s.decision); setv("s_comment",s.commentaire);
   (d.evaluation||[]).forEach(b=>{
@@ -676,7 +676,7 @@ function setYN(key,v){ if(!v) return; state.yn[key]=v;
   const g=document.querySelector(`[data-yn="${key}"]`); if(!g) return;
   const btn=g.querySelector(`button[data-v="${v}"]`); if(btn) btn.classList.add(v==="oui"?"on-yes":"on-no"); }
 function resetFormFields(){
-  ["a_nom","a_prenom","a_classe","a_campus","a_date","e_nom","t_nom","t_prenom","t_statut","s_decision","s_comment"].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=""; });
+  ["a_nom","a_prenom","a_classe","a_campus","a_date","e_nom","t_nom","t_prenom","t_statut","t_email","s_decision","s_comment"].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=""; });
   state.verdicts={}; state.yn={}; state.comments={}; state.comps={}; REFERENTIEL.forEach(b=>{ state.comps[b.id]={}; });
   document.querySelectorAll("[data-verdict] button,[data-yn] button").forEach(b=>b.classList.remove("sel-ok","sel-alert","on-yes","on-no"));
   document.querySelectorAll("[data-comp] button").forEach(b=>b.classList.remove("on-ok","on-alert"));
@@ -713,7 +713,21 @@ async function ensureSaved(silent){
   try{ await saveToDB(); if(!silent) toast("Enregistré en ligne ✓"); return true; }
   catch(e){ console.warn(e); toast("Échec de l'enregistrement en ligne"); return false; }
 }
-async function saveFiche(){ if(await ensureSaved(false)) loadDashboard(); }
+async function saveFiche(){
+  if(!(await ensureSaved(true))) return;
+  await sendEmails();
+  loadDashboard();
+}
+async function sendEmails(){
+  if(!currentFicheId){ toast("Enregistré ✓"); return; }
+  toast("Enregistrement · envoi des mails…");
+  try{
+    const { data, error } = await sb.functions.invoke("send-passeport-email", { body:{ fiche_id: currentFicheId } });
+    if(error){ console.warn(error); toast("Enregistré ✓ · mail non envoyé"); return; }
+    if(data && data.ok){ toast("✓ Enregistré · mail envoyé (" + (data.sent_to||[]).length + " destinataire·s)"); }
+    else { console.warn(data); toast("Enregistré ✓ · mail non envoyé (" + ((data && data.error) || "config") + ")"); }
+  }catch(e){ console.warn(e); toast("Enregistré ✓ · mail non envoyé"); }
+}
 async function exportJSON(){
   if(!(await ensureSaved(true))) return;
   const payload=collect();
