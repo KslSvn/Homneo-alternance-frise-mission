@@ -469,7 +469,8 @@ function onLoggedIn(user){
   document.getElementById("refEmail").textContent = user.email;
   document.getElementById("refAv").textContent = initiale;
   document.getElementById("dashTitle").textContent = "Suivis de " + prenom;
-  showDashboard();
+  const fid = new URLSearchParams(location.search).get("fiche");
+  if(fid){ openFiche(fid); } else { showDashboard(); }
 }
 
 /* ============ NAVIGATION ============ */
@@ -527,7 +528,7 @@ async function delFiche(id){
 }
 async function openFiche(id){
   const { data, error } = await sb.from("fiches").select("*").eq("id",id).single();
-  if(error||!data){ toast("Fiche introuvable"); return; }
+  if(error||!data){ toast("Fiche introuvable ou accès refusé"); showDashboard(); return; }
   currentFicheId = id;
   populateForm(data.payload || {});
   showForm();
