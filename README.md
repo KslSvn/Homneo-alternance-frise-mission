@@ -4,7 +4,7 @@ Application web de **vérification des missions & adéquation diplôme** pour l'
 Le référent Homneo ouvre la fiche d'une certification au moment du recrutement et valide la
 cohérence entre le poste proposé en entreprise et le référentiel du diplôme.
 
-🔗 **En ligne :** `https://<votre-username>.github.io/Homneo-alternance-frise-mission/`
+🔗 **En ligne :** `https://suivis-tuteurs.homneo.fr/`
 
 ---
 
