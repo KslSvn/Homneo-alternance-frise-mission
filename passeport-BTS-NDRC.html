@@ -471,7 +471,9 @@ async function doLogin(){
 }
 async function doLogout(){ await sb.auth.signOut(); location.reload(); }
 function onLoggedIn(user){
-  const prenom=(user.user_metadata&&user.user_metadata.prenom)||user.email.split("@")[0];
+  const meta_u=user.user_metadata||{};
+  if(meta_u.profil==="pedago"){ location.replace("tableau-pedago.html"); return; }
+  const prenom=meta_u.prenom||user.email.split("@")[0];
   CURRENT_USER={id:user.id,email:user.email,prenom};
   document.getElementById("loginView").classList.add("hidden");
   document.getElementById("appView").classList.remove("hidden");
