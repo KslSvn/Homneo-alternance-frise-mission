@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#091222">
+<title>Tableau de bord pédagogique · Homneo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-900:#091222;--navy-800:#111827;--navy-700:#1E293B;--navy-600:#334155;
+    --navy-400:#64748B;--navy-300:#94A3B8;--navy-200:#CBD5E1;--navy-100:#E2E8F0;--navy-50:#F1F5F9;
+    --gold:#D9A74A;--gold-600:#C5A059;--gold-100:#FBF4E6;
+    --cyan:#14B2D4;--cyan-600:#0E90AE;--cyan-700:#117288;--cyan-50:#ECFAFD;
+    --ink:#1E293B;--paper:#F8FAFC;--grey:#706F6F;
+    --ok:#047857;--ok-bg:#ECFDF5;--ok-br:#10B981;
+    --alert:#B91C1C;--alert-bg:#FEF2F2;--alert-br:#EF4444;
+    --warn:#B45309;--warn-bg:#FFFBEB;
+    --line:#E2E8F0;--line-strong:#CBD5E1;
+    --font-body:'Inter',system-ui,sans-serif;--font-display:'Montserrat',system-ui,sans-serif;
+    --font-hero:'Poppins',system-ui,sans-serif;--font-script:'Caveat',cursive;
+    --shadow-sm:0 1px 3px rgba(15,30,54,.08),0 1px 2px rgba(15,30,54,.04);
+    --shadow-lg:0 12px 28px rgba(15,30,54,.12);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--font-body);background:var(--paper);color:var(--ink);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{text-decoration:none;color:inherit}
+  .hidden{display:none !important}
+
+  header.topbar{background:linear-gradient(120deg,var(--navy-900),var(--navy-700) 60%,var(--cyan-700) 130%);color:#fff;border-bottom:4px solid var(--gold)}
+  .topbar-inner{max-width:var(--maxw);margin:0 auto;padding:18px 20px 22px}
+  .topbar-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .logo-block{display:flex;align-items:center;gap:12px}
+  .logo-block img{height:34px}
+  .logo-div{width:1px;height:30px;background:rgba(255,255,255,.2)}
+  .hero-script{font-family:var(--font-script);font-size:22px;color:var(--gold);margin:0;line-height:1}
+  h1{font-family:var(--font-hero);font-weight:800;font-size:clamp(20px,3vw,28px);margin:4px 0 0}
+  .sub{font-size:12.5px;opacity:.8;margin:6px 0 0}
+  .user-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:600}
+  .navbtn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:12px;font-weight:600;padding:7px 12px;border-radius:9px;cursor:pointer;font-family:var(--font-display)}
+
+  .login-wrap{min-height:70vh;display:flex;align-items:center;justify-content:center;padding:26px 16px}
+  .login-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);width:100%;max-width:400px;padding:26px 24px}
+  .login-card h2{font-family:var(--font-display);font-size:19px;margin:0 0 4px;color:var(--navy-800)}
+  .login-card label{display:block;font-size:12px;font-weight:600;color:var(--navy-600);margin:12px 0 5px}
+  .login-card input{width:100%;border:1.5px solid var(--line-strong);border-radius:9px;padding:12px;font-size:15px;font-family:inherit}
+  .login-btn{width:100%;margin-top:18px;border:none;border-radius:11px;padding:13px;font-size:15px;font-weight:700;font-family:var(--font-display);background:var(--gold);color:var(--navy-900);cursor:pointer}
+  .login-msg{margin-top:12px;font-size:12.5px;text-align:center;min-height:16px}
+  .login-msg.err{color:var(--alert)}
+
+  main{max-width:var(--maxw);margin:0 auto;padding:18px 14px 50px}
+
+  .filters{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);padding:14px 16px;display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px}
+  .fg{display:flex;flex-direction:column;gap:5px}
+  .fg label{font-size:11.5px;font-weight:700;color:var(--grey);text-transform:uppercase;letter-spacing:.04em}
+  .fg select{border:1.5px solid var(--line-strong);border-radius:9px;padding:9px 11px;font-size:14px;font-family:inherit;background:#fff;min-width:150px}
+  .seg{display:inline-flex;border:1.5px solid var(--line-strong);border-radius:10px;overflow:hidden}
+  .seg button{border:none;background:#fff;padding:9px 16px;font-size:13.5px;font-weight:700;color:var(--navy-400);cursor:pointer;font-family:var(--font-display)}
+  .seg button.on{background:var(--cyan);color:#fff}
+
+  .kpis{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin-bottom:18px}
+  @media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);padding:14px 16px}
+  .kpi b{display:block;font-family:var(--font-display);font-size:28px;line-height:1;color:var(--navy-900)}
+  .kpi span{font-size:11.5px;color:var(--grey);display:block;margin-top:5px}
+  .kpi.alert b{color:var(--alert)}.kpi.ok b{color:var(--ok)}.kpi.cyan b{color:var(--cyan-700)}
+
+  .bloc-card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);margin-bottom:16px;overflow:hidden}
+  .bloc-h{padding:13px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fff,#fcfdfe);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .bloc-h h3{margin:0;font-family:var(--font-display);font-size:14.5px;color:var(--navy-800);flex:1;min-width:200px}
+  .pill{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;font-family:var(--font-display)}
+  .pill.alert{background:var(--alert-bg);color:var(--alert)}
+  .pill.ok{background:var(--ok-bg);color:var(--ok)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--grey);padding:9px 16px;border-bottom:1px solid var(--line);font-weight:700}
+  td{padding:9px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  tr.risk td{background:#fffafa}
+  .num{text-align:center;width:60px;font-weight:700;font-family:var(--font-display)}
+  .num.ok{color:var(--ok)}.num.al{color:var(--alert)}.num.no{color:var(--navy-300)}
+  .cov{min-width:130px}
+  .bar{height:8px;border-radius:99px;background:var(--navy-100);overflow:hidden}
+  .bar>i{display:block;height:100%;background:var(--ok-br)}
+  .bar.low>i{background:var(--alert-br)}
+  .bar.mid>i{background:var(--gold)}
+  .covtxt{font-size:11px;color:var(--grey);margin-top:3px}
+
+  .state{text-align:center;padding:50px 20px;color:var(--grey)}
+  .state h2{font-family:var(--font-display);color:var(--navy-800);margin:0 0 6px}
+  .legend{font-size:12px;color:var(--grey);margin:0 0 16px}
+  .legend b{color:var(--alert)}
+  footer{background:var(--navy-900);color:#cbd5e1;font-size:11.5px}
+  .footer-inner{max-width:var(--maxw);margin:0 auto;padding:16px 20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  @media print{.filters,.navbtn,.user-chip{display:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-row">
+      <div class="logo-block">
+        <img src="homneo-logo-onnavy.png" alt="Homneo">
+        <div class="logo-div"></div>
+        <div>
+          <p class="hero-script">Transmettre. Inspirer. Fidéliser.</p>
+          <h1>Tableau de bord pédagogique</h1>
+          <p class="sub">Suivi des compétences acquises en entreprise · cours ↔ missions</p>
+        </div>
+      </div>
+      <div id="userBox" class="hidden">
+        <span class="user-chip" id="userName">—</span>
+        <button class="navbtn" onclick="doLogout()">Déconnexion</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="loginView">
+  <div class="login-wrap"><div class="login-card">
+    <h2>Accès pédagogique</h2>
+    <p style="font-size:12.5px;color:var(--grey);margin:0">Connectez-vous avec votre adresse Homneo.</p>
+    <label for="login_email">Adresse email</label>
+    <input type="email" id="login_email" placeholder="prenom.x@homneo.fr" autocomplete="username">
+    <label for="login_pw">Mot de passe</label>
+    <input type="password" id="login_pw" placeholder="••••••••" autocomplete="current-password">
+    <button class="login-btn" onclick="doLogin()">Se connecter</button>
+    <div class="login-msg" id="login_msg"></div>
+  </div></div>
+</div>
+
+<main id="appView" class="hidden">
+  <div class="filters">
+    <div class="fg"><label>Année</label>
+      <div class="seg"><button id="segA1" class="on" onclick="setAnnee('a1')">Année 1 · NDRC1</button><button id="segA2" onclick="setAnnee('a2')">Année 2 · NDRC2</button></div>
+    </div>
+    <div class="fg"><label>BTS</label><select id="fCertif" onchange="render()"></select></div>
+    <div class="fg"><label>Campus</label><select id="fCampus" onchange="render()"></select></div>
+    <div class="fg"><label>Classe</label><select id="fClasse" onchange="render()"></select></div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+  <p class="legend">Une compétence en <b>alerte</b> signifie que le poste en entreprise ne permet pas de la travailler : c'est là que la compensation en cours est prioritaire.</p>
+  <div id="blocs"></div>
+  <div id="empty" class="state hidden"><h2>Aucune donnée</h2><p>Aucun suivi ne correspond à ces filtres.</p></div>
+</main>
+
+<footer><div class="footer-inner">
+  <span>Homneo Business School · Belfort · Mulhouse · Wittelsheim · Ingersheim · Famars</span>
+  <span id="maj"></span>
+</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://tbpucspbkmjmqzhloopd.supabase.co";
+const SUPABASE_KEY="sb_publishable_3bUxwBRuS0Mge1z97WA3Aw_KLftveUj";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let ANNEE="a1", OVERVIEW=[], COMPS=[];
+const esc=s=>(s??"").toString().replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ===== AUTH ===== */
+async function init(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(session) onLogged(session.user); else showLogin();
+}
+function showLogin(){ document.getElementById("appView").classList.add("hidden");
+  document.getElementById("loginView").classList.remove("hidden");
+  document.getElementById("userBox").classList.add("hidden"); }
+async function doLogin(){
+  const email=document.getElementById("login_email").value.trim().toLowerCase();
+  const pw=document.getElementById("login_pw").value;
+  const msg=document.getElementById("login_msg"); msg.className="login-msg"; msg.textContent="Connexion…";
+  const {data,error}=await sb.auth.signInWithPassword({email,password:pw});
+  if(error){ msg.className="login-msg err"; msg.textContent="Identifiants incorrects."; return; }
+  onLogged(data.user);
+}
+async function doLogout(){ await sb.auth.signOut(); location.reload(); }
+function onLogged(user){
+  const prenom=(user.user_metadata&&user.user_metadata.prenom)||user.email.split("@")[0];
+  document.getElementById("loginView").classList.add("hidden");
+  document.getElementById("appView").classList.remove("hidden");
+  document.getElementById("userBox").classList.remove("hidden");
+  document.getElementById("userName").textContent=prenom;
+  loadData();
+}
+
+/* ===== DONNÉES ===== */
+async function loadData(){
+  const [ov,co]=await Promise.all([
+    sb.rpc("pedago_overview"),
+    sb.rpc("pedago_competences",{p_annee:ANNEE})
+  ]);
+  OVERVIEW=ov.data||[]; COMPS=co.data||[];
+  buildFilters(); render();
+  document.getElementById("maj").textContent="Actualisé le "+new Date().toLocaleDateString("fr-FR");
+}
+function setAnnee(a){
+  ANNEE=a;
+  document.getElementById("segA1").classList.toggle("on",a==="a1");
+  document.getElementById("segA2").classList.toggle("on",a==="a2");
+  loadData();
+}
+function uniq(arr){ return [...new Set(arr.filter(Boolean))].sort(); }
+function fillSel(id,vals,label){
+  const el=document.getElementById(id), cur=el.value;
+  el.innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");
+  if(cur&&vals.includes(cur)) el.value=cur;
+}
+function buildFilters(){
+  fillSel("fCertif",uniq(COMPS.map(r=>r.certification)),"Tous les BTS");
+  fillSel("fCampus",uniq(COMPS.map(r=>r.campus)),"Tous les campus");
+  fillSel("fClasse",uniq(COMPS.map(r=>r.classe)),"Toutes les classes");
+}
+function filters(){ return {
+  certif:document.getElementById("fCertif").value,
+  campus:document.getElementById("fCampus").value,
+  classe:document.getElementById("fClasse").value }; }
+function match(r,f){ return (!f.certif||r.certification===f.certif)&&(!f.campus||r.campus===f.campus)&&(!f.classe||r.classe===f.classe); }
+
+/* ===== RENDU ===== */
+function render(){
+  const f=filters();
+  const rows=COMPS.filter(r=>match(r,f));
+  const ovRows=OVERVIEW.filter(r=>match(r,f));
+
+  // KPIs
+  const nbSuivis=ovRows.length;
+  const a1f=ovRows.filter(r=>r.a1_figee).length;
+  const a2f=ovRows.filter(r=>r.a2_figee).length;
+  let tOk=0,tAl=0,tNo=0;
+  rows.forEach(r=>{tOk+=r.nb_ok;tAl+=r.nb_alert;tNo+=r.nb_none;});
+  const tot=tOk+tAl+tNo;
+  const pct=tot?Math.round(tOk/tot*100):0;
+  document.getElementById("kpis").innerHTML=`
+    <div class="kpi cyan"><b>${nbSuivis}</b><span>Alternants suivis</span></div>
+    <div class="kpi ok"><b>${pct}%</b><span>Compétences couvertes en entreprise</span></div>
+    <div class="kpi alert"><b>${tAl}</b><span>Compétences en alerte (à compenser en cours)</span></div>
+    <div class="kpi"><b>${a1f} / ${a2f}</b><span>Année 1 figées / Année 2 figées</span></div>`;
+
+  if(!rows.length){
+    document.getElementById("blocs").innerHTML="";
+    document.getElementById("empty").classList.remove("hidden"); return;
+  }
+  document.getElementById("empty").classList.add("hidden");
+
+  // Agrégation par bloc puis compétence
+  const blocs={};
+  rows.forEach(r=>{
+    blocs[r.bloc]=blocs[r.bloc]||{};
+    const c=blocs[r.bloc][r.competence]||{ok:0,al:0,no:0};
+    c.ok+=r.nb_ok; c.al+=r.nb_alert; c.no+=r.nb_none;
+    blocs[r.bloc][r.competence]=c;
+  });
+
+  document.getElementById("blocs").innerHTML=Object.keys(blocs).sort().map(bloc=>{
+    const comps=Object.entries(blocs[bloc]).map(([lib,c])=>{
+      const t=c.ok+c.al+c.no, p=t?Math.round(c.ok/t*100):0;
+      return {lib,...c,t,p};
+    }).sort((a,b)=>b.al-a.al||a.p-b.p||a.lib.localeCompare(b.lib));
+    const blocAl=comps.reduce((s,c)=>s+c.al,0);
+    const badge=blocAl>0?`<span class="pill alert">${blocAl} alerte(s)</span>`:`<span class="pill ok">Aucune alerte</span>`;
+    const trs=comps.map(c=>{
+      const cls=c.p<50?"low":(c.p<80?"mid":"");
+      return `<tr class="${c.al>0?"risk":""}">
+        <td>${esc(c.lib)}</td>
+        <td class="num ok">${c.ok}</td>
+        <td class="num al">${c.al||""}</td>
+        <td class="num no">${c.no||""}</td>
+        <td class="cov"><div class="bar ${cls}"><i style="width:${c.p}%"></i></div><div class="covtxt">${c.p}% couverte</div></td>
+      </tr>`;
+    }).join("");
+    return `<div class="bloc-card">
+      <div class="bloc-h"><h3>${esc(bloc)}</h3>${badge}</div>
+      <table><thead><tr><th>Compétence</th><th class="num">OK</th><th class="num">Alerte</th><th class="num">Non statué</th><th class="cov">Couverture entreprise</th></tr></thead>
+      <tbody>${trs}</tbody></table></div>`;
+  }).join("");
+}
+document.getElementById("login_pw").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin();});
+init();
+</script>
+</body>
+</html>
