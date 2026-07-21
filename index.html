@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#091222">
 <title>Passeport de compétences · Certifications · Homneo</title>
+<script>
+/* Rétablit le slash final : sans lui, tous les liens relatifs de cette page
+   se résoudraient à la racine du domaine (404). */
+(function(){
+  var p = location.pathname;
+  if (p !== "/" && !p.endsWith("/") && !/\.[a-zA-Z0-9]+$/.test(p)) {
+    location.replace(p + "/" + location.search + location.hash);
+  }
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
