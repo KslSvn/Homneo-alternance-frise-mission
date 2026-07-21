@@ -104,7 +104,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="topbar-row">
-      <div class="logo-block">
+      <a class="logo-block" href="index.html" title="Retour à l'accueil">
         <img src="homneo-logo-onnavy.png" alt="Homneo">
         <div class="logo-div"></div>
         <div>
@@ -112,8 +112,9 @@
           <h1>Tableau de bord pédagogique</h1>
           <p class="sub">Suivi des compétences acquises en entreprise · cours ↔ missions</p>
         </div>
-      </div>
-      <div id="userBox" class="hidden">
+      </a>
+      <div id="userBox" class="hidden" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <a class="navbtn" href="index.html">← Accueil</a>
         <span class="user-chip" id="userName">—</span>
         <button class="navbtn" onclick="doLogout()">Déconnexion</button>
       </div>
