@@ -313,7 +313,8 @@
         <!-- Lien tuteur -->
         <div class="tutlink hidden" id="tutLink">
           <div class="t"><b>Lien tuteur (lecture seule)</b><span id="tutUrl">—</span></div>
-          <button onclick="copyTutLink()">Copier le lien</button>
+          <button onclick="sendTuteurOnly()">Envoyer au tuteur</button>
+          <button onclick="copyTutLink()" style="background:#fff;color:var(--cyan-700);border:1.5px solid #A5E5F1">Copier le lien</button>
         </div>
 
         <!-- En-tête -->
@@ -816,6 +817,16 @@ function showTutLink(){
   if(!currentToken){ box.classList.add("hidden"); return; }
   box.classList.remove("hidden");
   document.getElementById("tutUrl").textContent=tuteurUrl();
+}
+async function sendTuteurOnly(){
+  if(!val("t_email")){ toast("Renseignez d'abord l'email du tuteur"); return; }
+  if(!(await ensureSaved(true))) return;
+  toast("Envoi de l'accès au tuteur…");
+  try{
+    const {data,error}=await sb.functions.invoke("send-passeport-email",{body:{fiche_id:currentFicheId,only:"tuteur"}});
+    if(error||!data||!data.ok){ console.warn(error||data); toast("Envoi au tuteur impossible"); return; }
+    toast("✓ Accès envoyé au tuteur ("+val("t_email")+")");
+  }catch(e){ console.warn(e); toast("Envoi au tuteur impossible"); }
 }
 function copyTutLink(){
   const u=tuteurUrl(); if(!u)return;
