@@ -273,11 +273,13 @@ function commonTest(r){ const cert=certVal(),cl=classeVal(); return (!cert||r.ce
 
 /* Calcule les 4 KPIs pour un test de campus donné (BTS/classe = filtres courants) */
 function kpis(campusTest){
-  const ov=OVERVIEW.filter(r=>campusTest(r.campus)&&commonTest(r));
+  const base=OVERVIEW.filter(r=>campusTest(r.campus)&&commonTest(r));
+  // Année 2 : ne comptent que les fiches dont l'année 2 est validée (figée), pas le simple report
+  const relevant = ANNEE==="a2" ? base.filter(r=>r.a2_figee) : base;
   const co=COMPS.filter(r=>campusTest(r.campus)&&commonTest(r));
   let ok=0,al=0,no=0; co.forEach(r=>{ok+=r.nb_ok;al+=r.nb_alert;no+=r.nb_none;});
   const tot=ok+al+no, pct=tot?Math.round(ok/tot*100):0;
-  return {nb:ov.length, pct, al, a1f:ov.filter(r=>r.a1_figee).length, a2f:ov.filter(r=>r.a2_figee).length};
+  return {nb:relevant.length, pct, al, a1f:base.filter(r=>r.a1_figee).length, a2f:base.filter(r=>r.a2_figee).length};
 }
 function kpiHtml(k){
   return `<div class="kpi cyan"><b>${k.nb}</b><span>Alternants suivis</span></div>
@@ -302,7 +304,14 @@ function render(){
 
   const tt=campusTestTables();
   const rows=COMPS.filter(r=>tt(r.campus)&&commonTest(r));
-  if(!rows.length){ document.getElementById("blocs").innerHTML=""; document.getElementById("empty").classList.remove("hidden"); return; }
+  if(!rows.length){
+    document.getElementById("blocs").innerHTML="";
+    const emp=document.getElementById("empty");
+    emp.innerHTML = ANNEE==="a2"
+      ? "<h2>Aucune année 2 validée</h2><p>Les données d'année 2 ne remontent qu'une fois la fiche <b>figée</b> par le référent.<br>Le simple report de l'année 1 n'apparaît pas ici.</p>"
+      : "<h2>Aucune donnée</h2><p>Aucun suivi ne correspond à ces filtres.</p>";
+    emp.classList.remove("hidden"); return;
+  }
   document.getElementById("empty").classList.add("hidden");
 
   const blocs={};
