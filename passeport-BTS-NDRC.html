@@ -485,19 +485,11 @@ function onLoggedIn(user){
   document.getElementById("refAv").textContent=ini;
   document.getElementById("dashTitle").textContent="Suivis de "+prenom;
   const fid=new URLSearchParams(location.search).get("fiche");
-  if(fid) openFiche(fid); else showDashboard();
+  if(fid) openFiche(fid); else newFiche();
 }
 
 /* ========== NAV ========== */
-function showDashboard(){
-  document.getElementById("dashboardView").classList.remove("hidden");
-  document.getElementById("formView").classList.add("hidden");
-  document.getElementById("actionbar").classList.add("hidden");
-  document.getElementById("progressWrap").classList.add("hidden");
-  document.getElementById("tabDash").classList.add("active");
-  document.getElementById("tabForm").classList.remove("active");
-  loadDashboard(); window.scrollTo({top:0});
-}
+function showDashboard(){ location.href="suivi-referent.html"; }
 function showForm(){
   document.getElementById("dashboardView").classList.add("hidden");
   document.getElementById("formView").classList.remove("hidden");
@@ -541,7 +533,8 @@ async function delFiche(id){
 }
 async function openFiche(id){
   const {data,error}=await sb.from("fiches").select("*").eq("id",id).single();
-  if(error||!data){ toast("Fiche introuvable ou accès refusé"); showDashboard(); return; }
+  if(error||!data){ toast("Fiche introuvable ou accès refusé"); location.href="suivi-referent.html"; return; }
+  if(data.certification && data.certification!==CERTIF.code){ location.replace("passeport-"+data.certification.replace(/\s+/g,"-")+".html?fiche="+id); return; }
   currentFicheId=id; currentToken=data.token;
   meta={a1_figee:!!data.a1_figee,a1_figee_at:data.a1_figee_at,a2_ouverte:!!data.a2_ouverte,
         a2_figee:!!data.a2_figee,a2_figee_at:data.a2_figee_at};
