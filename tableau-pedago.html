@@ -16,8 +16,7 @@
     --cyan:#14B2D4;--cyan-600:#0E90AE;--cyan-700:#117288;--cyan-50:#ECFAFD;
     --ink:#1E293B;--paper:#F8FAFC;--grey:#706F6F;
     --ok:#047857;--ok-bg:#ECFDF5;--ok-br:#10B981;
-    --alert:#B91C1C;--alert-bg:#FEF2F2;--alert-br:#EF4444;
-    --warn:#B45309;--warn-bg:#FFFBEB;
+    --alert:#B91C1C;--alert-bg:#FEF2F2;--alert-br:#EF4444;--warn:#B45309;
     --line:#E2E8F0;--line-strong:#CBD5E1;
     --font-body:'Inter',system-ui,sans-serif;--font-display:'Montserrat',system-ui,sans-serif;
     --font-hero:'Poppins',system-ui,sans-serif;--font-script:'Caveat',cursive;
@@ -55,20 +54,33 @@
 
   main{max-width:var(--maxw);margin:0 auto;padding:18px 14px 50px}
 
-  .filters{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);padding:14px 16px;display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px}
+  .filters{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);padding:14px 16px;display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:18px}
   .fg{display:flex;flex-direction:column;gap:5px}
   .fg label{font-size:11.5px;font-weight:700;color:var(--grey);text-transform:uppercase;letter-spacing:.04em}
   .fg select{border:1.5px solid var(--line-strong);border-radius:9px;padding:9px 11px;font-size:14px;font-family:inherit;background:#fff;min-width:150px}
+  .fg.mine select{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(20,178,212,.12)}
   .seg{display:inline-flex;border:1.5px solid var(--line-strong);border-radius:10px;overflow:hidden}
   .seg button{border:none;background:#fff;padding:9px 16px;font-size:13.5px;font-weight:700;color:var(--navy-400);cursor:pointer;font-family:var(--font-display)}
   .seg button.on{background:var(--cyan);color:#fff}
 
-  .kpis{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin-bottom:18px}
+  .tier{margin-bottom:18px}
+  .tier-h{display:flex;align-items:center;gap:9px;margin:0 4px 10px;font-family:var(--font-display);font-weight:700;font-size:13px;color:var(--navy-700)}
+  .tier-h .dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .tier-h.global .dot{background:var(--navy-400)}
+  .tier-h.mine .dot{background:var(--cyan)}
+  .tier-h small{font-weight:500;color:var(--grey);font-family:var(--font-body)}
+  .kpis{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
   @media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
   .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);padding:14px 16px}
-  .kpi b{display:block;font-family:var(--font-display);font-size:28px;line-height:1;color:var(--navy-900)}
+  .tier.mine .kpi{border-color:#A5E5F1;background:linear-gradient(180deg,#fff,var(--cyan-50))}
+  .kpi b{display:block;font-family:var(--font-display);font-size:26px;line-height:1;color:var(--navy-900)}
   .kpi span{font-size:11.5px;color:var(--grey);display:block;margin-top:5px}
   .kpi.alert b{color:var(--alert)}.kpi.ok b{color:var(--ok)}.kpi.cyan b{color:var(--cyan-700)}
+
+  .ctx{font-size:12.5px;color:var(--grey);margin:2px 4px 14px}
+  .ctx b{color:var(--navy-700)}
+  .legend{font-size:12px;color:var(--grey);margin:0 4px 16px}
+  .legend b{color:var(--alert)}
 
   .bloc-card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);margin-bottom:16px;overflow:hidden}
   .bloc-h{padding:13px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fff,#fcfdfe);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -86,14 +98,11 @@
   .cov{min-width:130px}
   .bar{height:8px;border-radius:99px;background:var(--navy-100);overflow:hidden}
   .bar>i{display:block;height:100%;background:var(--ok-br)}
-  .bar.low>i{background:var(--alert-br)}
-  .bar.mid>i{background:var(--gold)}
+  .bar.low>i{background:var(--alert-br)}.bar.mid>i{background:var(--gold)}
   .covtxt{font-size:11px;color:var(--grey);margin-top:3px}
 
-  .state{text-align:center;padding:50px 20px;color:var(--grey)}
+  .state{text-align:center;padding:44px 20px;color:var(--grey)}
   .state h2{font-family:var(--font-display);color:var(--navy-800);margin:0 0 6px}
-  .legend{font-size:12px;color:var(--grey);margin:0 0 16px}
-  .legend b{color:var(--alert)}
   footer{background:var(--navy-900);color:#cbd5e1;font-size:11.5px}
   .footer-inner{max-width:var(--maxw);margin:0 auto;padding:16px 20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   @media print{.filters,.navbtn,.user-chip{display:none}}
@@ -136,17 +145,31 @@
 </div>
 
 <main id="appView" class="hidden">
-  <div class="filters">
-    <div class="fg"><label>Année</label>
-      <div class="seg"><button id="segA1" class="on" onclick="setAnnee('a1')">Année 1 · NDRC1</button><button id="segA2" onclick="setAnnee('a2')">Année 2 · NDRC2</button></div>
-    </div>
-    <div class="fg"><label>BTS</label><select id="fCertif" onchange="render()"></select></div>
-    <div class="fg"><label>Campus</label><select id="fCampus" onchange="render()"></select></div>
-    <div class="fg"><label>Classe</label><select id="fClasse" onchange="render()"></select></div>
+
+  <!-- Niveau 1 : vue globale tous campus -->
+  <div class="tier global">
+    <div class="tier-h global"><span class="dot"></span>Vue globale · tous les campus</div>
+    <div class="kpis" id="kpisGlobal"></div>
   </div>
 
-  <div class="kpis" id="kpis"></div>
-  <p class="legend">Une compétence en <b>alerte</b> signifie que le poste en entreprise ne permet pas de la travailler : c'est là que la compensation en cours est prioritaire.</p>
+  <!-- Niveau 2 : mon périmètre -->
+  <div class="tier mine hidden" id="tierMine">
+    <div class="tier-h mine"><span class="dot"></span><span id="mineTitle">Mon campus</span> <small id="mineNote"></small></div>
+    <div class="kpis" id="kpisMine"></div>
+  </div>
+
+  <!-- Filtres : campus (le sien par défaut) → BTS → classe → année -->
+  <div class="filters">
+    <div class="fg mine"><label>Campus</label><select id="fCampus" onchange="render()"></select></div>
+    <div class="fg"><label>BTS</label><select id="fCertif" onchange="render()"></select></div>
+    <div class="fg"><label>Classe</label><select id="fClasse" onchange="render()"></select></div>
+    <div class="fg"><label>Année</label>
+      <div class="seg"><button id="segA1" class="on" onclick="setAnnee('a1')">Année 1</button><button id="segA2" onclick="setAnnee('a2')">Année 2</button></div>
+    </div>
+  </div>
+
+  <p class="ctx" id="ctx"></p>
+  <p class="legend">Une compétence en <b>alerte</b> = le poste ne permet pas de la travailler : la compensation en cours y est prioritaire. Ouvrez le menu <b>Campus</b> pour explorer un autre site.</p>
   <div id="blocs"></div>
   <div id="empty" class="state hidden"><h2>Aucune donnée</h2><p>Aucun suivi ne correspond à ces filtres.</p></div>
 </main>
@@ -162,7 +185,7 @@ const SUPABASE_URL="https://tbpucspbkmjmqzhloopd.supabase.co";
 const SUPABASE_KEY="sb_publishable_3bUxwBRuS0Mge1z97WA3Aw_KLftveUj";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let ANNEE="a1", OVERVIEW=[], COMPS=[];
+let ANNEE="a1", OVERVIEW=[], COMPS=[], MY_CAMPUS=[];
 const esc=s=>(s??"").toString().replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 /* ===== AUTH ===== */
@@ -183,20 +206,25 @@ async function doLogin(){
 }
 async function doLogout(){ await sb.auth.signOut(); location.reload(); }
 function onLogged(user){
-  const prenom=(user.user_metadata&&user.user_metadata.prenom)||user.email.split("@")[0];
+  const meta=user.user_metadata||{};
+  const prenom=meta.prenom||user.email.split("@")[0];
+  MY_CAMPUS=Array.isArray(meta.campus_pedago)?meta.campus_pedago:[];
   document.getElementById("loginView").classList.add("hidden");
   document.getElementById("appView").classList.remove("hidden");
   document.getElementById("userBox").classList.remove("hidden");
-  document.getElementById("userName").textContent=prenom;
+  document.getElementById("userName").textContent=prenom+(MY_CAMPUS.length?" · "+MY_CAMPUS.join(" + "):"");
+  // Niveau 2 : mon périmètre (uniquement si campus attribué)
+  if(MY_CAMPUS.length){
+    document.getElementById("tierMine").classList.remove("hidden");
+    document.getElementById("mineTitle").textContent = MY_CAMPUS.length>1?"Mes campus":"Mon campus";
+    document.getElementById("mineNote").textContent = "· "+MY_CAMPUS.join(", ");
+  }
   loadData();
 }
 
 /* ===== DONNÉES ===== */
 async function loadData(){
-  const [ov,co]=await Promise.all([
-    sb.rpc("pedago_overview"),
-    sb.rpc("pedago_competences",{p_annee:ANNEE})
-  ]);
+  const [ov,co]=await Promise.all([ sb.rpc("pedago_overview"), sb.rpc("pedago_competences",{p_annee:ANNEE}) ]);
   OVERVIEW=ov.data||[]; COMPS=co.data||[];
   buildFilters(); render();
   document.getElementById("maj").textContent="Actualisé le "+new Date().toLocaleDateString("fr-FR");
@@ -208,76 +236,90 @@ function setAnnee(a){
   loadData();
 }
 function uniq(arr){ return [...new Set(arr.filter(Boolean))].sort(); }
-function fillSel(id,vals,label){
-  const el=document.getElementById(id), cur=el.value;
-  el.innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");
-  if(cur&&vals.includes(cur)) el.value=cur;
-}
 function buildFilters(){
-  fillSel("fCertif",uniq(COMPS.map(r=>r.certification)),"Tous les BTS");
-  fillSel("fCampus",uniq(COMPS.map(r=>r.campus)),"Tous les campus");
-  fillSel("fClasse",uniq(COMPS.map(r=>r.classe)),"Toutes les classes");
+  // Campus : le(s) sien(s) en tête, présélectionné(s)
+  const all=uniq(COMPS.map(r=>r.campus));
+  const sel=document.getElementById("fCampus");
+  const prev=sel.value;
+  let opts="";
+  if(MY_CAMPUS.length){
+    const lbl = MY_CAMPUS.length>1 ? "Mes campus ("+MY_CAMPUS.join(" + ")+")" : ("Mon campus · "+MY_CAMPUS[0]);
+    opts+=`<option value="__mine__">${esc(lbl)}</option>`;
+  }
+  opts+=`<option value="">Tous les campus</option>`;
+  opts+=all.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+  sel.innerHTML=opts;
+  sel.value = prev || (MY_CAMPUS.length?"__mine__":"");
+  // BTS
+  const cS=document.getElementById("fCertif"), cp=cS.value;
+  cS.innerHTML=`<option value="">Tous les BTS</option>`+uniq(COMPS.map(r=>r.certification)).map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");
+  if(cp) cS.value=cp;
+  // Classe
+  const kS=document.getElementById("fClasse"), kp=kS.value;
+  kS.innerHTML=`<option value="">Toutes les classes</option>`+uniq(COMPS.map(r=>r.classe)).map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");
+  if(kp) kS.value=kp;
 }
-function filters(){ return {
-  certif:document.getElementById("fCertif").value,
-  campus:document.getElementById("fCampus").value,
-  classe:document.getElementById("fClasse").value }; }
-function match(r,f){ return (!f.certif||r.certification===f.certif)&&(!f.campus||r.campus===f.campus)&&(!f.classe||r.classe===f.classe); }
+
+/* ===== FILTRAGE ===== */
+function certVal(){ return document.getElementById("fCertif").value; }
+function classeVal(){ return document.getElementById("fClasse").value; }
+function campusTestTables(){
+  const v=document.getElementById("fCampus").value;
+  if(v==="__mine__") return c=>MY_CAMPUS.includes(c);
+  if(v==="") return ()=>true;
+  return c=>c===v;
+}
+function commonTest(r){ const cert=certVal(),cl=classeVal(); return (!cert||r.certification===cert)&&(!cl||r.classe===cl); }
+
+/* Calcule les 4 KPIs pour un test de campus donné (BTS/classe = filtres courants) */
+function kpis(campusTest){
+  const ov=OVERVIEW.filter(r=>campusTest(r.campus)&&commonTest(r));
+  const co=COMPS.filter(r=>campusTest(r.campus)&&commonTest(r));
+  let ok=0,al=0,no=0; co.forEach(r=>{ok+=r.nb_ok;al+=r.nb_alert;no+=r.nb_none;});
+  const tot=ok+al+no, pct=tot?Math.round(ok/tot*100):0;
+  return {nb:ov.length, pct, al, a1f:ov.filter(r=>r.a1_figee).length, a2f:ov.filter(r=>r.a2_figee).length};
+}
+function kpiHtml(k){
+  return `<div class="kpi cyan"><b>${k.nb}</b><span>Alternants suivis</span></div>
+    <div class="kpi ok"><b>${k.pct}%</b><span>Compétences couvertes en entreprise</span></div>
+    <div class="kpi alert"><b>${k.al}</b><span>Compétences en alerte (à compenser en cours)</span></div>
+    <div class="kpi"><b>${k.a1f} / ${k.a2f}</b><span>Année 1 figées / Année 2 figées</span></div>`;
+}
 
 /* ===== RENDU ===== */
 function render(){
-  const f=filters();
-  const rows=COMPS.filter(r=>match(r,f));
-  const ovRows=OVERVIEW.filter(r=>match(r,f));
+  // Niveau 1 : global (tous campus)
+  document.getElementById("kpisGlobal").innerHTML=kpiHtml(kpis(()=>true));
+  // Niveau 2 : mon périmètre
+  if(MY_CAMPUS.length) document.getElementById("kpisMine").innerHTML=kpiHtml(kpis(c=>MY_CAMPUS.includes(c)));
 
-  // KPIs
-  const nbSuivis=ovRows.length;
-  const a1f=ovRows.filter(r=>r.a1_figee).length;
-  const a2f=ovRows.filter(r=>r.a2_figee).length;
-  let tOk=0,tAl=0,tNo=0;
-  rows.forEach(r=>{tOk+=r.nb_ok;tAl+=r.nb_alert;tNo+=r.nb_none;});
-  const tot=tOk+tAl+tNo;
-  const pct=tot?Math.round(tOk/tot*100):0;
-  document.getElementById("kpis").innerHTML=`
-    <div class="kpi cyan"><b>${nbSuivis}</b><span>Alternants suivis</span></div>
-    <div class="kpi ok"><b>${pct}%</b><span>Compétences couvertes en entreprise</span></div>
-    <div class="kpi alert"><b>${tAl}</b><span>Compétences en alerte (à compenser en cours)</span></div>
-    <div class="kpi"><b>${a1f} / ${a2f}</b><span>Année 1 figées / Année 2 figées</span></div>`;
+  // Contexte + tableaux détaillés = filtre campus courant
+  const campusV=document.getElementById("fCampus").value;
+  const campusLabel = campusV==="__mine__" ? (MY_CAMPUS.length>1?"mes campus ("+MY_CAMPUS.join(", ")+")":MY_CAMPUS[0])
+                    : (campusV==="" ? "tous les campus" : campusV);
+  const certLabel = certVal()||"tous les BTS";
+  document.getElementById("ctx").innerHTML=`Détail affiché pour <b>${esc(campusLabel)}</b> · <b>${esc(certLabel)}</b> · année <b>${ANNEE==="a1"?"1":"2"}</b>`;
 
-  if(!rows.length){
-    document.getElementById("blocs").innerHTML="";
-    document.getElementById("empty").classList.remove("hidden"); return;
-  }
+  const tt=campusTestTables();
+  const rows=COMPS.filter(r=>tt(r.campus)&&commonTest(r));
+  if(!rows.length){ document.getElementById("blocs").innerHTML=""; document.getElementById("empty").classList.remove("hidden"); return; }
   document.getElementById("empty").classList.add("hidden");
 
-  // Agrégation par bloc puis compétence
   const blocs={};
-  rows.forEach(r=>{
-    blocs[r.bloc]=blocs[r.bloc]||{};
-    const c=blocs[r.bloc][r.competence]||{ok:0,al:0,no:0};
-    c.ok+=r.nb_ok; c.al+=r.nb_alert; c.no+=r.nb_none;
-    blocs[r.bloc][r.competence]=c;
-  });
+  rows.forEach(r=>{ blocs[r.bloc]=blocs[r.bloc]||{}; const c=blocs[r.bloc][r.competence]||{ok:0,al:0,no:0};
+    c.ok+=r.nb_ok;c.al+=r.nb_alert;c.no+=r.nb_none; blocs[r.bloc][r.competence]=c; });
 
   document.getElementById("blocs").innerHTML=Object.keys(blocs).sort().map(bloc=>{
-    const comps=Object.entries(blocs[bloc]).map(([lib,c])=>{
-      const t=c.ok+c.al+c.no, p=t?Math.round(c.ok/t*100):0;
-      return {lib,...c,t,p};
-    }).sort((a,b)=>b.al-a.al||a.p-b.p||a.lib.localeCompare(b.lib));
+    const comps=Object.entries(blocs[bloc]).map(([lib,c])=>{ const t=c.ok+c.al+c.no,p=t?Math.round(c.ok/t*100):0; return {lib,...c,t,p}; })
+      .sort((a,b)=>b.al-a.al||a.p-b.p||a.lib.localeCompare(b.lib));
     const blocAl=comps.reduce((s,c)=>s+c.al,0);
     const badge=blocAl>0?`<span class="pill alert">${blocAl} alerte(s)</span>`:`<span class="pill ok">Aucune alerte</span>`;
-    const trs=comps.map(c=>{
-      const cls=c.p<50?"low":(c.p<80?"mid":"");
-      return `<tr class="${c.al>0?"risk":""}">
-        <td>${esc(c.lib)}</td>
-        <td class="num ok">${c.ok}</td>
-        <td class="num al">${c.al||""}</td>
-        <td class="num no">${c.no||""}</td>
-        <td class="cov"><div class="bar ${cls}"><i style="width:${c.p}%"></i></div><div class="covtxt">${c.p}% couverte</div></td>
-      </tr>`;
+    const trs=comps.map(c=>{ const cls=c.p<50?"low":(c.p<80?"mid":"");
+      return `<tr class="${c.al>0?"risk":""}"><td>${esc(c.lib)}</td>
+        <td class="num ok">${c.ok}</td><td class="num al">${c.al||""}</td><td class="num no">${c.no||""}</td>
+        <td class="cov"><div class="bar ${cls}"><i style="width:${c.p}%"></i></div><div class="covtxt">${c.p}% couverte</div></td></tr>`;
     }).join("");
-    return `<div class="bloc-card">
-      <div class="bloc-h"><h3>${esc(bloc)}</h3>${badge}</div>
+    return `<div class="bloc-card"><div class="bloc-h"><h3>${esc(bloc)}</h3>${badge}</div>
       <table><thead><tr><th>Compétence</th><th class="num">OK</th><th class="num">Alerte</th><th class="num">Non statué</th><th class="cov">Couverture entreprise</th></tr></thead>
       <tbody>${trs}</tbody></table></div>`;
   }).join("");
