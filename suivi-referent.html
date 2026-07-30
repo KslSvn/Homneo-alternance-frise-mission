@@ -191,7 +191,7 @@ function onLogged(user){
   document.getElementById("userName").textContent=prenom;
   document.getElementById("userAv").textContent=prenom.charAt(0).toUpperCase();
   document.getElementById("newRow").innerHTML=CERTIFS.map(c=>
-    `<a class="newbtn" href="${c.url}"><b>+ ${esc(c.code)}</b><span>${esc(c.libelle)}</span></a>`).join("");
+    `<a class="newbtn" href="${c.url}" title="${esc(c.libelle)}"><b>+ ${esc(c.code)}</b></a>`).join("");
   load();
 }
 
