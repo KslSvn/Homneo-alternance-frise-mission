@@ -77,6 +77,19 @@
   .kpi span{font-size:11.5px;color:var(--grey);display:block;margin-top:5px}
   .kpi.alert b{color:var(--alert)}.kpi.ok b{color:var(--ok)}.kpi.cyan b{color:var(--cyan-700)}
 
+  .btsgrid{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:640px){.btsgrid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:1000px){.btsgrid{grid-template-columns:repeat(6,1fr)}}
+  .btscard{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);padding:11px 13px}
+  .bc-code{font-family:var(--font-display);font-weight:800;font-size:13px;color:var(--navy-900)}
+  .bc-mini{display:flex;flex-direction:column;gap:2px;margin-top:6px;font-size:11.5px;color:var(--grey)}
+  .bc-mini b{font-family:var(--font-display);color:var(--navy-800)}
+  .bc-mini .ok b{color:var(--ok)}.bc-mini .al b{color:var(--alert)}
+
+  .choose{text-align:center;padding:40px 20px;color:var(--grey);background:#fff;border:1px dashed var(--line-strong);border-radius:14px}
+  .choose h2{font-family:var(--font-display);color:var(--navy-800);margin:0 0 6px;font-size:17px}
+  .choose .arrow{font-size:22px;margin-bottom:8px}
+
   .ctx{font-size:12.5px;color:var(--grey);margin:2px 4px 14px}
   .ctx b{color:var(--navy-700)}
   .legend{font-size:12px;color:var(--grey);margin:0 4px 16px}
@@ -152,6 +165,12 @@
     <div class="kpis" id="kpisGlobal"></div>
   </div>
 
+  <!-- Niveau 1 bis : global par BTS -->
+  <div class="tier global">
+    <div class="tier-h global"><span class="dot"></span>Vue globale par BTS <small>· tous les campus</small></div>
+    <div class="btsgrid" id="kpisBTS"></div>
+  </div>
+
   <!-- Niveau 2 : mon périmètre -->
   <div class="tier mine hidden" id="tierMine">
     <div class="tier-h mine"><span class="dot"></span><span id="mineTitle">Mon campus</span> <small id="mineNote"></small></div>
@@ -160,9 +179,9 @@
 
   <!-- Filtres : campus (le sien par défaut) → BTS → classe → année -->
   <div class="filters">
-    <div class="fg mine"><label>Campus</label><select id="fCampus" onchange="render()"></select></div>
-    <div class="fg"><label>BTS</label><select id="fCertif" onchange="render()"></select></div>
-    <div class="fg"><label>Classe</label><select id="fClasse" onchange="render()"></select></div>
+    <div class="fg mine"><label>Campus</label><select id="fCampus" onchange="onFilterChange()"></select></div>
+    <div class="fg"><label>BTS</label><select id="fCertif" onchange="onFilterChange()"></select></div>
+    <div class="fg"><label>Classe</label><select id="fClasse" onchange="onFilterChange()"></select></div>
     <div class="fg"><label>Année</label>
       <div class="seg"><button id="segA1" class="on" onclick="setAnnee('a1')">Année 1</button><button id="segA2" onclick="setAnnee('a2')">Année 2</button></div>
     </div>
@@ -185,7 +204,8 @@ const SUPABASE_URL="https://tbpucspbkmjmqzhloopd.supabase.co";
 const SUPABASE_KEY="sb_publishable_3bUxwBRuS0Mge1z97WA3Aw_KLftveUj";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let ANNEE="a1", OVERVIEW=[], COMPS=[], MY_CAMPUS=[];
+let ANNEE="a1", OVERVIEW=[], COMPS=[], MY_CAMPUS=[], interacted=false;
+function onFilterChange(){ interacted=true; render(); }
 const esc=s=>(s??"").toString().replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 /* ===== AUTH ===== */
@@ -230,7 +250,7 @@ async function loadData(){
   document.getElementById("maj").textContent="Actualisé le "+new Date().toLocaleDateString("fr-FR");
 }
 function setAnnee(a){
-  ANNEE=a;
+  ANNEE=a; interacted=true;
   document.getElementById("segA1").classList.toggle("on",a==="a1");
   document.getElementById("segA2").classList.toggle("on",a==="a2");
   loadData();
@@ -288,12 +308,41 @@ function kpiHtml(k){
     <div class="kpi"><b>${k.a1f} / ${k.a2f}</b><span>Année 1 figées / Année 2 figées</span></div>`;
 }
 
+/* KPIs par BTS (tous campus, année courante ; l'année 2 ne compte que si figée) */
+function kpisByCert(cert){
+  const base=OVERVIEW.filter(r=>r.certification===cert);
+  const relevant=ANNEE==="a2"?base.filter(r=>r.a2_figee):base;
+  const co=COMPS.filter(r=>r.certification===cert);
+  let ok=0,al=0,no=0; co.forEach(r=>{ok+=r.nb_ok;al+=r.nb_alert;no+=r.nb_none;});
+  const tot=ok+al+no, pct=tot?Math.round(ok/tot*100):0;
+  return {nb:relevant.length, pct, al};
+}
+function renderByCert(){
+  const certs=[...new Set(COMPS.map(r=>r.certification))].sort();
+  const el=document.getElementById("kpisBTS");
+  if(!certs.length){ el.innerHTML=`<div class="btscard"><div class="bc-code" style="color:var(--grey)">Aucune donnée</div></div>`; return; }
+  el.innerHTML=certs.map(c=>{ const k=kpisByCert(c);
+    return `<div class="btscard"><div class="bc-code">${esc(c)}</div>
+      <div class="bc-mini"><span><b>${k.nb}</b> suivis</span><span class="ok"><b>${k.pct}%</b> couvert</span><span class="al"><b>${k.al}</b> alerte(s)</span></div></div>`;
+  }).join("");
+}
+
 /* ===== RENDU ===== */
 function render(){
   // Niveau 1 : global (tous campus)
   document.getElementById("kpisGlobal").innerHTML=kpiHtml(kpis(()=>true));
+  // Niveau 1 bis : global par BTS
+  renderByCert();
   // Niveau 2 : mon périmètre
   if(MY_CAMPUS.length) document.getElementById("kpisMine").innerHTML=kpiHtml(kpis(c=>MY_CAMPUS.includes(c)));
+
+  // Détail : masqué tant que le pédago n'a pas fait de choix dans les filtres
+  if(!interacted){
+    document.getElementById("ctx").innerHTML="";
+    document.getElementById("empty").classList.add("hidden");
+    document.getElementById("blocs").innerHTML=`<div class="choose"><div class="arrow">↑</div><h2>Choisissez un filtre pour afficher le détail</h2><p>Sélectionnez un <b>campus</b>, un <b>BTS</b> ou une <b>classe</b> ci-dessus.<br>Le détail des compétences s'affichera ici.</p></div>`;
+    return;
+  }
 
   // Contexte + tableaux détaillés = filtre campus courant
   const campusV=document.getElementById("fCampus").value;
