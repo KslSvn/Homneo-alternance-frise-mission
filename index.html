@@ -111,6 +111,9 @@
     </div>
     <div class="grid" id="grid"></div>
 
+    <div class="section-h" style="margin-top:30px"><h2>Certifications · Bac+3</h2></div>
+    <div class="grid" id="grid3"></div>
+
     <div class="section-h" style="margin-top:30px"><h2>Espace référent</h2></div>
     <a href="suivi-referent.html" style="display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow-md);flex-wrap:wrap;margin-bottom:16px">
       <div style="flex:1;min-width:240px">
@@ -146,26 +149,28 @@ const CERTIFS = [
   { code:"BTS Tourisme", nom:"Tourisme", rncp:"RNCP 37890", url:"passeport-BTS-Tourisme.html", status:"available" },
   { code:"BTS CG", nom:"Comptabilité et Gestion", rncp:"RNCP 39159", url:"passeport-BTS-CG.html", status:"available" }
 ];
+const CERTIFS3 = [
+  { code:"Bac+3 RPCMD", nom:"Responsable de la performance commerciale et du marketing digital", rncp:"RNCP 40248", niveau:"Niveau 6 · Bac+3", url:"passeport-RPCMD.html", status:"available" }
+];
 
-function render(){
-  const g=document.getElementById("grid");
-  g.innerHTML=CERTIFS.map(c=>{
-    const avail=c.status==="available";
-    const pill=avail?`<span class="pill ok">● Disponible</span>`:`<span class="pill soon">Bientôt</span>`;
-    const meta=c.rncp?`<span class="cert-meta">${c.rncp}</span>`:`<span class="cert-meta">Niveau 5 · Bac+2</span>`;
-    const cta=avail?`<span class="cta">Ouvrir la fiche →</span>`:`<span class="cta disabled">En construction</span>`;
-    const inner=`
+function card(c){
+  const avail=c.status==="available";
+  const pill=avail?`<span class="pill ok">● Disponible</span>`:`<span class="pill soon">Bientôt</span>`;
+  const meta=c.rncp?`<span class="cert-meta">${c.rncp}</span>`:`<span class="cert-meta">${c.niveau||"Niveau 5 · Bac+2"}</span>`;
+  const cta=avail?`<span class="cta">Ouvrir la fiche →</span>`:`<span class="cta disabled">En construction</span>`;
+  const inner=`
       <div class="accent"></div>
       <div class="cert-top">
-        <div class="cert-code">${c.code}<small>${c.rncp||"BTS · Niveau 5"}</small></div>
+        <div class="cert-code">${c.code}<small>${c.niveau||c.rncp||"BTS · Niveau 5"}</small></div>
         ${pill}
       </div>
       <div class="cert-name">${c.nom}</div>
       <div class="cert-foot">${meta}${cta}</div>`;
-    return avail
-      ? `<a class="cert available" href="${c.url}">${inner}</a>`
-      : `<div class="cert soon">${inner}</div>`;
-  }).join("");
+  return avail ? `<a class="cert available" href="${c.url}">${inner}</a>` : `<div class="cert soon">${inner}</div>`;
+}
+function render(){
+  document.getElementById("grid").innerHTML=CERTIFS.map(card).join("");
+  document.getElementById("grid3").innerHTML=CERTIFS3.map(card).join("");
   const nb=CERTIFS.filter(c=>c.status==="available").length;
   document.getElementById("count").textContent=`${nb} disponible · ${CERTIFS.length-nb} à venir`;
 }

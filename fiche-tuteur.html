@@ -98,8 +98,8 @@
   <div class="topbar-inner">
     <a class="logo-block" href="index.html"><img src="homneo-logo-onnavy.png" alt="Homneo Business School"></a>
     <p class="hero-script">Transmettre. Inspirer. Fidéliser.</p>
-    <h1>Passeport de compétences — BTS NDRC</h1>
-    <p class="sub">Consultation tuteur · cohérence poste / référentiel · RNCP 38368</p>
+    <h1 id="ttitle">Passeport de compétences</h1>
+    <p class="sub" id="tsub">Consultation tuteur · cohérence poste / référentiel</p>
   </div>
 </header>
 
@@ -186,8 +186,15 @@ async function load(){
   const {data,error}=await sb.rpc("get_fiche_by_token",{p_token:token});
   if(error||!data||!data.length){ hide("loading"); show("error"); return; }
   const f=data[0], p=f.payload||{};
+  // Titre selon la certification de la fiche
+  const certLib=(p.certification&&(p.certification.libelle||p.certification.code))||f.certification||"";
+  const certRncp=(p.certification&&p.certification.rncp)||"";
+  document.getElementById("ttitle").textContent="Passeport de compétences"+(certLib?" — "+certLib:"");
+  document.getElementById("tsub").textContent="Consultation tuteur · cohérence poste / référentiel"+(certRncp?" · "+certRncp:"");
   renderInfos(f);
 
+  // Fiche 1 an (Bac+3) : pas de libellé "Année 1/2" mais un titre unique
+  const oneYear=(p.duree==="1an")||(!f.a2_ouverte && !(p.annee2&&p.annee2.ouverte) && (p.duree==="1an"));
   const a1=p.annee1||{}, a2=p.annee2||{};
   const ev1=f.evaluation_a1||a1.evaluation||p.evaluation||[];
   const ev2=f.evaluation_a2||a2.evaluation||[];
@@ -196,8 +203,8 @@ async function load(){
   const s2={commentaire:a2.commentaire,nb_blocs_alertes:a2.nb_blocs_alertes,nb_comp_alertes:a2.nb_comp_alertes};
   const lockBadge=f.a1_figee?`<span class="badge lock">🔒 Figée le ${(f.a1_figee_at||"").slice(0,10)}</span>`:"";
 
-  let html=renderYear("a1","Année 1 · NDRC1",ev1,s1,lockBadge);
-  if(f.a2_ouverte) html+=renderYear("a2","Année 2 · NDRC2",ev2,s2,"");
+  let html=renderYear("a1", oneYear?"Compétences":"Année 1", ev1, s1, lockBadge);
+  if(f.a2_ouverte) html+=renderYear("a2","Année 2",ev2,s2,"");
   document.getElementById("years").innerHTML=html;
   document.getElementById("maj").textContent="Mis à jour le "+(f.updated_at||"").slice(0,10);
   hide("loading"); show("content");

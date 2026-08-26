@@ -157,7 +157,8 @@ const CERTIFS=[
   {code:"BTS MCO",  libelle:"Management Commercial Opérationnel", url:"passeport-BTS-MCO.html"},
   {code:"BTS PI",   libelle:"Professions Immobilières", url:"passeport-BTS-PI.html"},
   {code:"BTS Tourisme", libelle:"Tourisme", url:"passeport-BTS-Tourisme.html"},
-  {code:"BTS CG",   libelle:"Comptabilité et Gestion", url:"passeport-BTS-CG.html"}
+  {code:"BTS CG",   libelle:"Comptabilité et Gestion", url:"passeport-BTS-CG.html"},
+  {code:"RPCMD",    libelle:"Bac+3 · Responsable performance commerciale & marketing digital", url:"passeport-RPCMD.html"}
 ];
 const byCode=Object.fromEntries(CERTIFS.map(c=>[c.code,c]));
 function pageFor(cert){ return (byCode[cert]&&byCode[cert].url) || ("passeport-"+String(cert||"").replace(/\s+/g,"-")+".html"); }
